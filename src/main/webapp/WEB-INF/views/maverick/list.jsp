@@ -64,12 +64,16 @@
                                                                 <c:set var="textColor" value="orange" />
                                                             </c:when>
                                                             <c:when test="${fn:contains(parameterMaster.module, 'oading')}">
-                                                                <c:set var="textColor" value="purple" />
+                                                                <c:set var="textColor" value="crimson" />
                                                             </c:when>
                                                             <c:when test="${fn:contains(parameterMaster.module, 'Registration')}">
+                                                                <c:set var="textColor" value="firebrick" />
+                                                            </c:when>
+                                                            <c:when test="${fn:contains(parameterMaster.module, 'Production')}">
                                                                 <c:set var="textColor" value="red" />
                                                             </c:when>
                                                             <c:otherwise>
+                                                                <c:set var="textColor" value="lightblue" />
                                                             </c:otherwise>
                                                         </c:choose>
                                                         <td style="color: ${textColor};"><c:out value="${parameterMaster.createdDate}" /></td>

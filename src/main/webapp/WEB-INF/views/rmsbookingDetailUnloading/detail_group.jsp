@@ -1758,7 +1758,7 @@
                                                                                                     <select class="select-single js-states form-control" id="leakResult" name="leakResult"
                                                                                                             title="Select Leakage Result" data-live-search="true" style="width: 100%" required>
                                                                                                         <option></option>
-                                                                                                        <c:forEach items="${leakResultData}" var="leakResult">
+                                                                                                         <c:forEach items="${leakResultData}" var="leakResult">
                                                                                                             <option value="${leakResult.name}" ${leakResult.selected}>${leakResult.name}</option>
                                                                                                         </c:forEach>
                                                                                                     </select>
