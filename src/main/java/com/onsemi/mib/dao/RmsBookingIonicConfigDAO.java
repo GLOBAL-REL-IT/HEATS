@@ -31,13 +31,13 @@ public class RmsBookingIonicConfigDAO {
     public QueryResult insertRmsBookingIonicConfig(RmsBookingIonicConfig rmsBookingIonicConfig) {
         QueryResult queryResult = new QueryResult();
         try (
-            Connection conn = dataSource.getConnection(); PreparedStatement ps = conn.prepareStatement(INSERT_RMS_BOOKING_IONIC_CONFIG, Statement.RETURN_GENERATED_KEYS)) {
+                 Connection conn = dataSource.getConnection();  PreparedStatement ps = conn.prepareStatement(INSERT_RMS_BOOKING_IONIC_CONFIG, Statement.RETURN_GENERATED_KEYS)) {
             ps.setString(1, rmsBookingIonicConfig.getEvent());
             ps.setString(2, rmsBookingIonicConfig.getPassValue());
             ps.setString(3, rmsBookingIonicConfig.getCreatedBy());
             ps.setString(4, rmsBookingIonicConfig.getCreatedDate());
             queryResult.setResult(ps.executeUpdate());
-            try (ResultSet rs = ps.getGeneratedKeys()) {
+            try ( ResultSet rs = ps.getGeneratedKeys()) {
                 if (rs.next()) {
                     queryResult.setGeneratedKey(
                             String.valueOf(rs.getInt(1))
@@ -54,7 +54,7 @@ public class RmsBookingIonicConfigDAO {
     public QueryResult updateRmsBookingIonicConfig(RmsBookingIonicConfig rmsBookingIonicConfig) {
         QueryResult queryResult = new QueryResult();
         try (
-            Connection conn = dataSource.getConnection(); PreparedStatement ps = conn.prepareStatement(UPDATE_RMS_BOOKING_IONIC_CONFIG)) {
+                 Connection conn = dataSource.getConnection();  PreparedStatement ps = conn.prepareStatement(UPDATE_RMS_BOOKING_IONIC_CONFIG)) {
             ps.setString(1, rmsBookingIonicConfig.getEvent());
             ps.setString(2, rmsBookingIonicConfig.getPassValue());
             ps.setString(3, rmsBookingIonicConfig.getCreatedBy());
@@ -71,7 +71,7 @@ public class RmsBookingIonicConfigDAO {
     public QueryResult deleteRmsBookingIonicConfig(String rmsBookingIonicConfigId) {
         QueryResult queryResult = new QueryResult();
         try (
-            Connection conn = dataSource.getConnection(); PreparedStatement ps = conn.prepareStatement(DELETE_RMS_BOOKING_IONIC_CONFIG)) {
+                 Connection conn = dataSource.getConnection();  PreparedStatement ps = conn.prepareStatement(DELETE_RMS_BOOKING_IONIC_CONFIG)) {
             ps.setString(1, rmsBookingIonicConfigId);
             queryResult.setResult(ps.executeUpdate());
         } catch (SQLException e) {
@@ -82,16 +82,18 @@ public class RmsBookingIonicConfigDAO {
     }
 
     private static final String GET_RMS_BOOKING_IONIC_CONFIG = "SELECT id, event, pass_value, created_by, created_date FROM rms_booking_ionic_config WHERE id = ?";
-    private static final String GET_RMS_BOOKING_IONIC_CONFIG_BY_EVENT = "SELECT id, event, pass_value, created_by, created_date FROM rms_booking_ionic_config WHERE event = ?";
+//    private static final String GET_RMS_BOOKING_IONIC_CONFIG_BY_EVENT = "SELECT id, event, pass_value, created_by, created_date FROM rms_booking_ionic_config WHERE event = ?";
+    private static final String GET_RMS_BOOKING_IONIC_CONFIG_BY_EVENT = "SELECT id, event, pass_value, created_by, created_date FROM rms_booking_ionic_config WHERE event LIKE ?";
     private static final String GET_RMS_BOOKING_IONIC_CONFIG_LIST = "SELECT id, event, pass_value, created_by, created_date FROM rms_booking_ionic_config ORDER BY id ASC";
-    private static final String COUNT_BY_EVENT = "SELECT COUNT(*) AS count FROM rms_booking_ionic_config WHERE event = ?";
+//    private static final String COUNT_BY_EVENT = "SELECT COUNT(*) AS count FROM rms_booking_ionic_config WHERE event = ?";
+    private static final String COUNT_BY_EVENT = "SELECT COUNT(*) AS count FROM rms_booking_ionic_config WHERE event LIKE ?";
 
     public RmsBookingIonicConfig getRmsBookingIonicConfig(String rmsBookingIonicConfigId) {
         RmsBookingIonicConfig rmsBookingIonicConfig = null;
         try (
-            Connection conn = dataSource.getConnection(); PreparedStatement ps = conn.prepareStatement(GET_RMS_BOOKING_IONIC_CONFIG)) {
+                 Connection conn = dataSource.getConnection();  PreparedStatement ps = conn.prepareStatement(GET_RMS_BOOKING_IONIC_CONFIG)) {
             ps.setString(1, rmsBookingIonicConfigId);
-            try (ResultSet rs = ps.executeQuery()) {
+            try ( ResultSet rs = ps.executeQuery()) {
                 if (rs.next()) {
                     rmsBookingIonicConfig = new RmsBookingIonicConfig();
                     rmsBookingIonicConfig.setId(rs.getString("id"));
@@ -110,9 +112,9 @@ public class RmsBookingIonicConfigDAO {
     public RmsBookingIonicConfig getRmsBookingIonicConfigByEvent(String event) {
         RmsBookingIonicConfig rmsBookingIonicConfig = null;
         try (
-            Connection conn = dataSource.getConnection(); PreparedStatement ps = conn.prepareStatement(GET_RMS_BOOKING_IONIC_CONFIG_BY_EVENT)) {
-            ps.setString(1, event);
-            try (ResultSet rs = ps.executeQuery()) {
+                 Connection conn = dataSource.getConnection();  PreparedStatement ps = conn.prepareStatement(GET_RMS_BOOKING_IONIC_CONFIG_BY_EVENT)) {
+            ps.setString(1, event + '%');
+            try ( ResultSet rs = ps.executeQuery()) {
                 if (rs.next()) {
                     rmsBookingIonicConfig = new RmsBookingIonicConfig();
                     rmsBookingIonicConfig.setId(rs.getString("id"));
@@ -131,7 +133,7 @@ public class RmsBookingIonicConfigDAO {
     public List<RmsBookingIonicConfig> getRmsBookingIonicConfigList() {
         List<RmsBookingIonicConfig> rmsBookingIonicConfigList = new ArrayList<>();
         try (
-            Connection conn = dataSource.getConnection(); PreparedStatement ps = conn.prepareStatement(GET_RMS_BOOKING_IONIC_CONFIG_LIST); ResultSet rs = ps.executeQuery()) {
+                 Connection conn = dataSource.getConnection();  PreparedStatement ps = conn.prepareStatement(GET_RMS_BOOKING_IONIC_CONFIG_LIST);  ResultSet rs = ps.executeQuery()) {
             while (rs.next()) {
                 RmsBookingIonicConfig rmsBookingIonicConfig = new RmsBookingIonicConfig();
                 rmsBookingIonicConfig.setId(rs.getString("id"));
@@ -150,9 +152,9 @@ public class RmsBookingIonicConfigDAO {
     public Integer getCountByEvent(String event) {
         Integer count = 0;
         try (
-            Connection conn = dataSource.getConnection(); PreparedStatement ps = conn.prepareStatement(COUNT_BY_EVENT)) {
-            ps.setString(1, event);
-            try (ResultSet rs = ps.executeQuery()) {
+                 Connection conn = dataSource.getConnection();  PreparedStatement ps = conn.prepareStatement(COUNT_BY_EVENT)) {
+            ps.setString(1, event + '%');
+            try ( ResultSet rs = ps.executeQuery()) {
                 if (rs.next()) {
                     count = rs.getInt("count");
                 }

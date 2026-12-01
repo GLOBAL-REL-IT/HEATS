@@ -182,8 +182,10 @@ public class RmsBookingDetailUnloadingController {
                 //get ionic config
                 String subStatus = "";
 
+                String subStringevent = event.length() >= 3 ? event.substring(0, 3) : event;
+                LOGGER.info("subStringevent: " + subStringevent);
                 RmsBookingIonicConfigDAO ionicConfigD = new RmsBookingIonicConfigDAO();
-                Integer countIonic = ionicConfigD.getCountByEvent(event);
+                Integer countIonic = ionicConfigD.getCountByEvent(subStringevent);
 
                 if (countIonic == 0) {
                     subStatus = "Pending VM";
@@ -537,15 +539,21 @@ public class RmsBookingDetailUnloadingController {
         //get ionic config
         String ionicPassValue = "0";
 
+//        String subStringevent = rms.getEvent().substring(0, 3);
+        String subStringevent = rms.getEvent().length() >= 3 ? rms.getEvent().substring(0, 3) : rms.getEvent();
+        LOGGER.info("subStringevent: " + subStringevent);
+
         RmsBookingIonicConfigDAO ionicConfigD = new RmsBookingIonicConfigDAO();
-        Integer countIonicConfig = ionicConfigD.getCountByEvent(rms.getEvent());
+//        Integer countIonicConfig = ionicConfigD.getCountByEvent(rms.getEvent());
+        Integer countIonicConfig = ionicConfigD.getCountByEvent(subStringevent);
 
         if (countIonicConfig == 0) {
             model.addAttribute("ionicPassValue", ionicPassValue);
             model.addAttribute("ionicColorStyle", "style=\"color:DarkGray\""); //gray tab if event not in ionic config
         } else {
             ionicConfigD = new RmsBookingIonicConfigDAO();
-            RmsBookingIonicConfig ionicConfig = ionicConfigD.getRmsBookingIonicConfigByEvent(rms.getEvent());
+//            RmsBookingIonicConfig ionicConfig = ionicConfigD.getRmsBookingIonicConfigByEvent(rms.getEvent());
+            RmsBookingIonicConfig ionicConfig = ionicConfigD.getRmsBookingIonicConfigByEvent(subStringevent);
             ionicPassValue = ionicConfig.getPassValue();
             model.addAttribute("ionicPassValue", ionicPassValue);
             model.addAttribute("ionicColorStyle", "");
@@ -2301,22 +2309,21 @@ public class RmsBookingDetailUnloadingController {
             @RequestParam(required = false) String motherboardId,
             @RequestParam(required = false) String releaseOrReturn,
             @RequestParam(required = false) String releaseOrReturnRemarks
-        ) throws IOException, SQLException {
-        
+    ) throws IOException, SQLException {
+
         String returnPage = "redirect:/maverick/list";
-        returnPage = "redirect:/rmsbookingDetailUnloading/groupDetail/"+groupId;
-        
+        returnPage = "redirect:/rmsbookingDetailUnloading/groupDetail/" + groupId;
+
         String newStatus = "Released to Production";
         String username = userSession.getLoginId();
         String flag = "0";
-        
+
 //        LOGGER.info("SINI KITA NK TENGOK VALUE DIA HANTAR DLU");
 //        LOGGER.info("bookingPkid >>> "+bookingPkid);
 //        LOGGER.info("groupId >>> "+groupId);
 //        LOGGER.info("motherboardId >>> "+motherboardId);
 //        LOGGER.info("releaseOrReturn ASAL >>>> " + releaseOrReturn);
 //        LOGGER.info("releaseOrReturnRemarks >>>> " + releaseOrReturnRemarks);
-        
         if (releaseOrReturn.equals("release")) {
             flag = "1";
             processComplete("No", flag, newStatus, groupId, motherboardId, username, groupId);
@@ -2330,7 +2337,7 @@ public class RmsBookingDetailUnloadingController {
             redirectAttrs.addFlashAttribute("error", "Selected item is not configurable, please refer HEATS admin for this issue.");
 //            returnPage = "";              // should this one also redirect to somewhere
         }
-        
+
         return returnPage;
     }
 
@@ -2376,6 +2383,7 @@ public class RmsBookingDetailUnloadingController {
             rmsdetaildao.updateRmsBookingDetailForFlagAndStatus(rmsdetail);
         }
     }
+
     /*
     private void processNonHAST(String newStatus, String bookId, String motherboardId, String username, String groupId) throws SQLException, IOException {
         String sptsStatus = "Good";
@@ -2406,8 +2414,7 @@ public class RmsBookingDetailUnloadingController {
             rmsdetaildao.updateRmsBookingDetailForFlagAndStatus(rmsdetail);
         }
     }
-    */
-
+     */
     @RequestMapping(value = "/updateStatusFailed/{groupid}", method = RequestMethod.GET)
     public String updateStatusFailed(
             Model model,
