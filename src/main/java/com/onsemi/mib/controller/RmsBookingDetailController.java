@@ -319,36 +319,36 @@ public class RmsBookingDetailController {
                         QueryResult q = rmsD.updateRmsBookingDetailFromCBMSByRmsNoAndEvent(eqpt);//modify by 16/04/26 (to include rows without booking no)
                         countUpdate += q.getResult();
 
-                        String fol = eqpt.getFolFilename();
-                        if (fol != null) {
-                            fol = fol.trim();
-                            if (!fol.isEmpty() && !"null".equalsIgnoreCase(fol)) {
-                                // change status to removed and flag 99 if rms already has bib test file
-//                                LOGGER.info("eqpt.getFolFilename(): " + eqpt.getFolFilename());
-//                                LOGGER.info("eqpt.getRmsNo(): " + eqpt.getRmsNo());
-//                                LOGGER.info("eqpt.getEvent(): " + eqpt.getEvent());
-
-                                RmsBookingDetail eqpt2 = new RmsBookingDetail();
-                                eqpt2.setRmsNo(eqpt.getRmsNo());
-                                eqpt2.setEvent(eqpt.getEvent());
-                                eqpt2.setStatus("Removed");
-                                eqpt2.setFlag("99");
-                                RmsBookingDetailDAO rmsBookingDetailD = new RmsBookingDetailDAO();
-//                                QueryResult q2 = rmsBookingDetailD.updateRmsBookingDetailForFlagAndStatus(eqpt2);
-                                QueryResult q2 = rmsBookingDetailD.updateRmsBookingDetailForFlagAndStatusByRmsNoAndEvent(eqpt2); //modify by 16/04/26 (to include rows without booking no)
-                                countUpdate += q2.getResult();
-
-                                //update log
-                                rmsD = new RmsBookingDetailDAO();
-                                RmsBookingDetail rmsI = rmsD.getBookingIdByRmsNoAndEvent(eqpt.getRmsNo(), eqpt.getEvent()); //modify by 16/04/26 (to include rows without booking no)
-                                RmsBookingLog log = new RmsBookingLog();
-                                log.setBookingId(rmsI.getId());
-                                log.setDetail("Removed from Active List");
-                                log.setCreatedBy(userSession.getFullname());
-                                RmsBookingLogDAO logD = new RmsBookingLogDAO();
-                                QueryResult logQ = logD.insertRmsBookingLog(log);
-                            }
-                        }
+//                        String fol = eqpt.getFolFilename(); //disable this function once release HEATS to production 01 12 2026
+//                        if (fol != null) {
+//                            fol = fol.trim();
+//                            if (!fol.isEmpty() && !"null".equalsIgnoreCase(fol)) {
+//                                // change status to removed and flag 99 if rms already has bib test file
+////                                LOGGER.info("eqpt.getFolFilename(): " + eqpt.getFolFilename());
+////                                LOGGER.info("eqpt.getRmsNo(): " + eqpt.getRmsNo());
+////                                LOGGER.info("eqpt.getEvent(): " + eqpt.getEvent());
+//
+//                                RmsBookingDetail eqpt2 = new RmsBookingDetail();
+//                                eqpt2.setRmsNo(eqpt.getRmsNo());
+//                                eqpt2.setEvent(eqpt.getEvent());
+//                                eqpt2.setStatus("Removed");
+//                                eqpt2.setFlag("99");
+//                                RmsBookingDetailDAO rmsBookingDetailD = new RmsBookingDetailDAO();
+////                                QueryResult q2 = rmsBookingDetailD.updateRmsBookingDetailForFlagAndStatus(eqpt2);
+//                                QueryResult q2 = rmsBookingDetailD.updateRmsBookingDetailForFlagAndStatusByRmsNoAndEvent(eqpt2); //modify by 16/04/26 (to include rows without booking no)
+//                                countUpdate += q2.getResult();
+//
+//                                //update log
+//                                rmsD = new RmsBookingDetailDAO();
+//                                RmsBookingDetail rmsI = rmsD.getBookingIdByRmsNoAndEvent(eqpt.getRmsNo(), eqpt.getEvent()); //modify by 16/04/26 (to include rows without booking no)
+//                                RmsBookingLog log = new RmsBookingLog();
+//                                log.setBookingId(rmsI.getId());
+//                                log.setDetail("Removed from Active List");
+//                                log.setCreatedBy(userSession.getFullname());
+//                                RmsBookingLogDAO logD = new RmsBookingLogDAO();
+//                                QueryResult logQ = logD.insertRmsBookingLog(log);
+//                            }
+//                        }
 
                     }
 
