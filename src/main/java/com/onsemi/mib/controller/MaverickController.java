@@ -337,8 +337,8 @@ public class MaverickController {
             scrap.setGroupId(groupId);
             scrap.setModule(module);
             scrap.setSubModule(submodule);
-            scrap.setStatus("New");
-            scrap.setRemark("-");
+            scrap.setStatus("Request for scrap");
+            scrap.setRemark(newDispositionRemark);
             scrap.setCreatedBy(username);
             scrap.setFlag("0");
 
@@ -635,7 +635,7 @@ public class MaverickController {
             scrap.setGroupId(groupId);
             scrap.setModule(module);
             scrap.setSubModule(submodule);
-            scrap.setStatus("New");
+            scrap.setStatus("Request for scrap");
             scrap.setRemark("-");
             scrap.setCreatedBy(username);
             scrap.setFlag("0");

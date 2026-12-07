@@ -34,6 +34,8 @@ public class ItemScrapDAO {
     
     private static final String SQL_INSERT_SCRAP = "INSERT INTO item_scrap (`mib_item_id`, `group_id`, `module`, `sub_module`, `status`, `remark`, `created_by`, `created_date`, `flag`) VALUES (?, ?, ?, ?, ?, ?, ?, NOW(), ?)";
     private static final String SQL1 = "";
+    private static final String SQL_GET_SCRAP_DETAIL = "SELECT s.id, CASE WHEN s.mib_item_id <> 0 THEN i.item_id ELSE h.item_id END AS item_name, CASE WHEN s.mib_item_id <> 0 THEN i.item_type ELSE h.item_type END AS item_type, s.mib_item_id, s.group_id, s.module, s.sub_module, s.status, s.flag, s.remark, s.created_by, s.created_date FROM item_scrap s LEFT JOIN item i ON s.mib_item_id = i.id " +
+                                                        "LEFT JOIN rms_booking_hardware h ON SUBSTRING_INDEX(s.group_id, '/', 1) = h.booking_pkid WHERE s.id = ? ";
     
     public QueryResult insertScrap(ItemScrap scrap) {
         LOGGER.info("MASUK FUNCTION UNTUK INSERT ITEM SCRAP DATA >>>>> "+SQL_INSERT_SCRAP);
@@ -132,8 +134,36 @@ public class ItemScrapDAO {
         return null;
     }
     
+    public ItemScrap getScrapDetailById(String scrapId) {
+        try (Connection conn = dataSource.getConnection(); PreparedStatement ps = conn.prepareStatement(SQL_GET_SCRAP_DETAIL)) {
+            ps.setString(1, scrapId);
+            try (ResultSet rs = ps.executeQuery()) {
+                if (rs.next()) {
+                    ItemScrap scrap = new ItemScrap();
+                    scrap.setId(rs.getString("id"));
+                    scrap.setItemName(rs.getString("item_name"));
+                    scrap.setItemType(rs.getString("item_type"));
+                    scrap.setMibItemId(rs.getString("mib_item_id"));
+                    scrap.setGroupId(rs.getString("group_id"));
+                    scrap.setModule(rs.getString("module"));
+                    scrap.setSubModule(rs.getString("sub_module"));
+                    scrap.setStatus(rs.getString("status"));
+                    scrap.setFlag(rs.getString("flag"));
+                    scrap.setRemark(rs.getString("remark"));
+                    scrap.setCreatedBy(rs.getString("created_by"));
+                    scrap.setCreatedDate(rs.getString("created_date"));
+                    return scrap;
+                }
+            }
+        } catch (SQLException e) {
+            LOGGER.error("Error getting item scrap by id {}", scrapId, e);
+        }
+        return null;
+    }
+    
     private static final String SQL_GET_ITEM_SCRAP_LIST = "SELECT * FROM item_scrap WHERE flag = '0' ORDER BY ID DESC";
-    private static final String SQL_GET_ITEM_SCRAP_LIST_DETAIL = "SELECT s.id, CASE WHEN s.mib_item_id <> 0 THEN i.item_id ELSE h.item_id END AS item_name, CASE WHEN s.mib_item_id <> 0 THEN i.item_type ELSE h.item_type END AS item_type, s.mib_item_id, s.group_id, s.module, s.sub_module, s.status, s.remark, s.created_by FROM item_scrap s LEFT JOIN item i ON s.mib_item_id = i.id LEFT JOIN rms_booking_hardware h ON SUBSTRING_INDEX(s.group_id, '/', 1) = h.booking_pkid";
+    private static final String SQL_GET_ITEM_SCRAP_LIST_DETAIL = "SELECT s.id, CASE WHEN s.mib_item_id <> 0 THEN i.item_id ELSE h.item_id END AS item_name, CASE WHEN s.mib_item_id <> 0 THEN i.item_type ELSE h.item_type END AS item_type, s.mib_item_id, s.group_id, s.module, s.sub_module, s.status, s.remark, s.flag, s.created_by FROM item_scrap s LEFT JOIN item i ON s.mib_item_id = i.id LEFT JOIN rms_booking_hardware h ON SUBSTRING_INDEX(s.group_id, '/', 1) = h.booking_pkid";
+    private static final String SQL_GET_ITEM_SCRAP_LIST_DETAIL_FLAG_ZERO = "SELECT s.id, CASE WHEN s.mib_item_id <> 0 THEN i.item_id ELSE h.item_id END AS item_name, CASE WHEN s.mib_item_id <> 0 THEN i.item_type ELSE h.item_type END AS item_type, s.mib_item_id, s.group_id, s.module, s.sub_module, s.status, s.remark, s.flag, s.created_by FROM item_scrap s LEFT JOIN item i ON s.mib_item_id = i.id LEFT JOIN rms_booking_hardware h ON SUBSTRING_INDEX(s.group_id, '/', 1) = h.booking_pkid WHERE s.flag = '0'";
     
     public List<ItemScrap> getScrapList() {
         List<ItemScrap> scrapList = new ArrayList<>();
@@ -174,6 +204,31 @@ public class ItemScrapDAO {
                 scrap.setSubModule(rs.getString("sub_module"));
                 scrap.setStatus(rs.getString("status"));
                 scrap.setRemark(rs.getString("remark"));
+                scrap.setFlag(rs.getString("flag"));
+                scrap.setCreatedBy(rs.getString("created_by"));
+                scrapList.add(scrap);
+            }
+        } catch (SQLException e) {
+            LOGGER.error("Error getting scrap list", e);
+        }
+        return scrapList;
+    }
+    
+    public List<ItemScrap> getScrapListDetailFlagZero() {
+        List<ItemScrap> scrapList = new ArrayList<>();
+        try (Connection conn = dataSource.getConnection(); PreparedStatement ps = conn.prepareStatement(SQL_GET_ITEM_SCRAP_LIST_DETAIL_FLAG_ZERO); ResultSet rs = ps.executeQuery()) {
+            while (rs.next()) {
+                ItemScrap scrap = new ItemScrap();
+                scrap.setId(rs.getString("id"));
+                scrap.setItemName(rs.getString("item_name"));
+                scrap.setItemType(rs.getString("item_type"));
+                scrap.setMibItemId(rs.getString("mib_item_id"));
+                scrap.setGroupId(rs.getString("group_id"));
+                scrap.setModule(rs.getString("module"));
+                scrap.setSubModule(rs.getString("sub_module"));
+                scrap.setStatus(rs.getString("status"));
+                scrap.setRemark(rs.getString("remark"));
+                scrap.setFlag(rs.getString("flag"));
                 scrap.setCreatedBy(rs.getString("created_by"));
                 scrapList.add(scrap);
             }

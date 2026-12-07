@@ -6,6 +6,7 @@ package com.onsemi.mib.controller;
 
 import com.onsemi.mib.dao.ItemScrapDAO;
 import com.onsemi.mib.model.ItemScrap;
+import com.onsemi.mib.model.UserSession;
 import java.io.UnsupportedEncodingException;
 import java.net.URLEncoder;
 import java.util.List;
@@ -30,7 +31,6 @@ import org.springframework.web.servlet.ModelAndView;
 import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
 /**
- *
  * @author zbqb9x
  */
 @Controller
@@ -50,9 +50,35 @@ public class ItemScrapController {
     @RequestMapping(value = "/list", method = RequestMethod.GET)
     public String scrapList(Model model) {
         ItemScrapDAO isdao = new ItemScrapDAO();
-        List<ItemScrap> isList = isdao.getScrapListDetail();
+//        List<ItemScrap> isList = isdao.getScrapListDetail();
+        List<ItemScrap> isList = isdao.getScrapListDetailFlagZero();
         model.addAttribute("scrapList", isList);
         return "scrap/list";
+    }
+    
+    @RequestMapping(value = "/view/{scrapId}", method = RequestMethod.GET)
+    public String viewDetails(Model model, @PathVariable("scrapId") String scrapId) {
+        ItemScrapDAO itemdao = new ItemScrapDAO();
+        ItemScrap scrap = itemdao.getScrapDetailById(scrapId);
+        model.addAttribute("scrap", scrap);
+        return "scrap/update";
+    }
+    
+    @RequestMapping(value = "/update", method = {RequestMethod.GET, RequestMethod.POST})
+    public String updateScrap(
+            Model model,
+            Locale locale,
+            RedirectAttributes redirectAttrs,
+            @ModelAttribute UserSession userSession,
+            @RequestParam(required = false) String userId,
+            @RequestParam(required = false) String fullname,
+            @RequestParam(required = false) String email,
+            @RequestParam(required = false) String groupId,
+            @RequestParam(required = false) String isActive
+    ) {
+//            redirectAttrs.addFlashAttribute("success", messageSource.getMessage("admin.label.user.update.success", args, locale));
+//            redirectAttrs.addFlashAttribute("error", messageSource.getMessage("admin.label.user.update.error", args, locale));
+        return "redirect:/scrap/list";
     }
 
 }

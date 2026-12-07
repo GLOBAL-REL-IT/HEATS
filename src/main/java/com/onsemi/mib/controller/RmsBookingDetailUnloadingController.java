@@ -361,7 +361,7 @@ public class RmsBookingDetailUnloadingController {
             } else if (currentStatus.equals("Pending VM")) {
                 model.addAttribute("configMotherboard", "VM");
                 model.addAttribute("message", "Please Complete Visual Inspection First");
-            } else if (currentStatus.contains("Pending Functional Test") || currentStatus.contains("Failed") || currentStatus.contains("Closed")) {
+            } else if (currentStatus.contains("Pending Functional Test") || currentStatus.contains("Failed") || currentStatus.contains("Closed") || currentStatus.contains("Return")) {
                 RmsBookingHardwareDAO bookdao = new RmsBookingHardwareDAO();
                 Integer checkMb = bookdao.checkMotherboardData(bookingId);
                 bookdao = new RmsBookingHardwareDAO();
@@ -817,6 +817,8 @@ public class RmsBookingDetailUnloadingController {
             String haActiveTab = "show active";
             model.addAttribute("haActive", haActive);
             model.addAttribute("haActiveTab", haActiveTab);
+            teActiveTab = "show active";
+            model.addAttribute("teActiveTab", teActiveTab);
         } else {
             model.addAttribute("haActive", rms.getEvent().contains("HAST") ? "" : "disabled"); //disabled tab if event != HAST
             model.addAttribute("haActiveTab", rms.getEvent().contains("HAST") ? "" : "disabled");
@@ -853,6 +855,9 @@ public class RmsBookingDetailUnloadingController {
                 model.addAttribute("winshow", teActiveTab);
             }
             model.addAttribute("teActive", teActive);
+            model.addAttribute("teActiveTab", teActiveTab);
+        } else if (currentStatus.contains("Return from Production")) {
+            teActiveTab = "show active";
             model.addAttribute("teActiveTab", teActiveTab);
         } else {
             teActive = "";
@@ -2314,18 +2319,13 @@ public class RmsBookingDetailUnloadingController {
         String returnPage = "redirect:/maverick/list";
         returnPage = "redirect:/rmsbookingDetailUnloading/groupDetail/" + groupId;
 
-        String newStatus = "Released to Production";
+        String newStatus = "-";
         String username = userSession.getLoginId();
         String flag = "0";
 
-//        LOGGER.info("SINI KITA NK TENGOK VALUE DIA HANTAR DLU");
-//        LOGGER.info("bookingPkid >>> "+bookingPkid);
-//        LOGGER.info("groupId >>> "+groupId);
-//        LOGGER.info("motherboardId >>> "+motherboardId);
-//        LOGGER.info("releaseOrReturn ASAL >>>> " + releaseOrReturn);
-//        LOGGER.info("releaseOrReturnRemarks >>>> " + releaseOrReturnRemarks);
         if (releaseOrReturn.equals("release")) {
             flag = "1";
+            newStatus = "Released to Production";
             processComplete("No", flag, newStatus, groupId, motherboardId, username, groupId);
 //            processComplete(newStatus, bookingPkid, motherboardId, username, groupId);
         } else if (releaseOrReturn.equals("return")) {
@@ -2591,8 +2591,6 @@ public class RmsBookingDetailUnloadingController {
             @ModelAttribute UserSession userSession,
             @PathVariable("id") String id) throws IOException, SQLException {
 
-        LOGGER.info("id: " + id);
-
         DateFormat dateFormat = new SimpleDateFormat("yyyy-MM-dd HH:mm:ss.SSS");
         Date date = new Date();
         String formattedDate = dateFormat.format(date);
@@ -2608,7 +2606,7 @@ public class RmsBookingDetailUnloadingController {
 
         for (int i = 0; i < hardware.size(); i++) {
 
-            LOGGER.info("hardware.get(i).getId(): " + hardware.get(i).getId());
+//            LOGGER.info("hardware.get(i).getId(): " + hardware.get(i).getId());
             //update movement in SPTS for Item ID first before update HEATS DB
             JSONObject params2 = new JSONObject();
             params2.put("dateTime", completeDateTime);
@@ -2649,8 +2647,7 @@ public class RmsBookingDetailUnloadingController {
                 rmsHD = new RmsBookingHardwareDAO();
                 QueryResult q2 = rmsHD.updateRmsBookingHardwareForFlagAndStatusById(hardware1);
             } else {
-                LOGGER.info("Fail to insert transaction for Item ID: " + hardware.get(i).getItemId());
-
+//                LOGGER.info("Fail to insert transaction for Item ID: " + hardware.get(i).getItemId());
                 String[] to = {"global-rel-it@onsemi.com"};
 
                 //gethostname
@@ -2685,14 +2682,13 @@ public class RmsBookingDetailUnloadingController {
                         + "<br />Thank you." //msg
                 );
             }
-
         }
 
         RmsBookingHardwareGroupDAO groupD = new RmsBookingHardwareGroupDAO();
         List<RmsBookingHardwareGroup> group = groupD.getRmsBookingHardwareGroupListByBookingPkid(rms1.getBookingPkid());
 
         for (int x = 0; x < group.size(); x++) {
-            LOGGER.info("group.get(x).getId(): " + group.get(x).getId());
+//            LOGGER.info("group.get(x).getId(): " + group.get(x).getId());
 
             //update movement in SPTS for Hardware ID first before update HEATS DB
             JSONObject params = new JSONObject();
@@ -2764,16 +2760,8 @@ public class RmsBookingDetailUnloadingController {
                         }
                     }
 
-                    LOGGER.info("hardwarePKID: " + itemH.getSptsPkid());
-                    LOGGER.info("hardware ID: " + itemH.getHardwareId());
-                    LOGGER.info("sptsStatus: " + itemH.getStatus());
-                    LOGGER.info("ALU: " + itemH.getAlu());
-                    LOGGER.info("RMS_Event: " + itemH.getRmsEvent());
-                    LOGGER.info("ShelfTime: " + itemH.getShelfTime());
-
                     itemD = new ItemHardwareDAO();
                     QueryResult ItemDq = itemD.updateItemHardwareFromSPTS(itemH);
-                    LOGGER.info("ItemDq.getResult(): " + ItemDq.getResult());
                 }
 
                 RmsBookingHardwareGroup group1 = new RmsBookingHardwareGroup();
@@ -3311,8 +3299,6 @@ public class RmsBookingDetailUnloadingController {
             @ModelAttribute UserSession userSession,
             @RequestParam(required = false) String id,
             @RequestParam(required = false) String recallRemarks) throws IOException, SQLException {
-
-        LOGGER.info("id: " + id);
 
         DateFormat dateFormat = new SimpleDateFormat("yyyy-MM-dd HH:mm:ss.SSS");
         Date date = new Date();
