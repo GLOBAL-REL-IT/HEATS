@@ -45,7 +45,7 @@ public class RmsBookingHardwareDAO {
 
     public QueryResult insertRmsBookingHardware(RmsBookingHardware rmsbookingHardware) {
         QueryResult queryResult = new QueryResult();
-        try (Connection conn = dataSource.getConnection(); PreparedStatement ps = conn.prepareStatement(SQL_INSERT_RMS_BOOKING_HARDWARE, Statement.RETURN_GENERATED_KEYS)) {
+        try ( Connection conn = dataSource.getConnection();  PreparedStatement ps = conn.prepareStatement(SQL_INSERT_RMS_BOOKING_HARDWARE, Statement.RETURN_GENERATED_KEYS)) {
             ps.setString(1, rmsbookingHardware.getBookingPkid());
             ps.setString(2, rmsbookingHardware.getPkid());
             ps.setString(3, rmsbookingHardware.getItemType());
@@ -59,7 +59,7 @@ public class RmsBookingHardwareDAO {
             ps.setString(11, rmsbookingHardware.getCreatedBy());
             ps.setString(12, rmsbookingHardware.getSubStatus());
             queryResult.setResult(ps.executeUpdate());
-            try (ResultSet rs = ps.getGeneratedKeys()) {
+            try ( ResultSet rs = ps.getGeneratedKeys()) {
                 if (rs.next()) {
                     queryResult.setGeneratedKey(String.valueOf(rs.getLong(1)));
                 }
@@ -73,7 +73,7 @@ public class RmsBookingHardwareDAO {
 
     public QueryResult updateRmsBookingHardware(RmsBookingHardware rmsbookingHardware) {
         QueryResult queryResult = new QueryResult();
-        try (Connection conn = dataSource.getConnection(); PreparedStatement ps = conn.prepareStatement(SQL_UPDATE_RMS_BOOKING_HARDWARE)) {
+        try ( Connection conn = dataSource.getConnection();  PreparedStatement ps = conn.prepareStatement(SQL_UPDATE_RMS_BOOKING_HARDWARE)) {
             ps.setString(1, rmsbookingHardware.getBookingPkid());
             ps.setString(2, rmsbookingHardware.getPkid());
             ps.setString(3, rmsbookingHardware.getItemType());
@@ -99,7 +99,7 @@ public class RmsBookingHardwareDAO {
 
     public QueryResult updateRmsBookingHardwareForRequestReplacement(RmsBookingHardware rmsbookingHardware) {
         QueryResult queryResult = new QueryResult();
-        try (Connection conn = dataSource.getConnection(); PreparedStatement ps = conn.prepareStatement(SQL_UPDATERMS_BOOKING_HARDWARE_FOR_REQUEST_REPLACEMENT)) {
+        try ( Connection conn = dataSource.getConnection();  PreparedStatement ps = conn.prepareStatement(SQL_UPDATERMS_BOOKING_HARDWARE_FOR_REQUEST_REPLACEMENT)) {
             ps.setString(1, rmsbookingHardware.getRequestReplacementBy());
             ps.setString(2, rmsbookingHardware.getRequestReplacementRemarks());
             ps.setString(3, rmsbookingHardware.getStatus());
@@ -114,7 +114,7 @@ public class RmsBookingHardwareDAO {
 
     public QueryResult updateRmsBookingHardwareForRecallSf(RmsBookingHardware rmsbookingHardware) {
         QueryResult queryResult = new QueryResult();
-        try (Connection conn = dataSource.getConnection(); PreparedStatement ps = conn.prepareStatement(SQL_UPDATE_RMS_BOOKING_HARDWARE_FOR_RECALL_SF)) {
+        try ( Connection conn = dataSource.getConnection();  PreparedStatement ps = conn.prepareStatement(SQL_UPDATE_RMS_BOOKING_HARDWARE_FOR_RECALL_SF)) {
             ps.setString(1, rmsbookingHardware.getRecallSfBy());
             ps.setString(2, rmsbookingHardware.getStatus());
             ps.setString(3, rmsbookingHardware.getId());
@@ -128,7 +128,7 @@ public class RmsBookingHardwareDAO {
 
     public QueryResult updateRmsBookingHardwareForFlagAndStatusById(RmsBookingHardware rmsbookingHardware) {
         QueryResult queryResult = new QueryResult();
-        try (Connection conn = dataSource.getConnection(); PreparedStatement ps = conn.prepareStatement(SQL_UPDATE_RMS_BOOKING_HARDWARE_FOR_FLAG_AND_STATUS_BY_ID)) {
+        try ( Connection conn = dataSource.getConnection();  PreparedStatement ps = conn.prepareStatement(SQL_UPDATE_RMS_BOOKING_HARDWARE_FOR_FLAG_AND_STATUS_BY_ID)) {
             ps.setString(1, rmsbookingHardware.getFlag());
             ps.setString(2, rmsbookingHardware.getStatus());
             ps.setString(3, rmsbookingHardware.getModifiedBy());
@@ -144,7 +144,7 @@ public class RmsBookingHardwareDAO {
 
     public QueryResult updateRmsBookingHardwareForFlagAndStatusAndReleaseDateById(RmsBookingHardware rmsbookingHardware) {
         QueryResult queryResult = new QueryResult();
-        try (Connection conn = dataSource.getConnection(); PreparedStatement ps = conn.prepareStatement(SQL_UPDATE_RMS_BOOKING_HARDWARE_FOR_FLAG_AND_STATUS_AND_RELEASE_DATE_BY_ID)) {
+        try ( Connection conn = dataSource.getConnection();  PreparedStatement ps = conn.prepareStatement(SQL_UPDATE_RMS_BOOKING_HARDWARE_FOR_FLAG_AND_STATUS_AND_RELEASE_DATE_BY_ID)) {
             ps.setString(1, rmsbookingHardware.getFlag());
             ps.setString(2, rmsbookingHardware.getStatus());
             ps.setString(3, rmsbookingHardware.getModifiedBy());
@@ -161,7 +161,7 @@ public class RmsBookingHardwareDAO {
 
     public QueryResult updateRmsBookingHardwareForFlagAndStatusAndReturnDateById(RmsBookingHardware rmsbookingHardware) {
         QueryResult queryResult = new QueryResult();
-        try (Connection conn = dataSource.getConnection(); PreparedStatement ps = conn.prepareStatement(SQL_UPDATE_RMS_BOOKING_HARDWARE_FOR_FLAG_AND_STATUS_AND_RETURN_DATE_BY_ID)) {
+        try ( Connection conn = dataSource.getConnection();  PreparedStatement ps = conn.prepareStatement(SQL_UPDATE_RMS_BOOKING_HARDWARE_FOR_FLAG_AND_STATUS_AND_RETURN_DATE_BY_ID)) {
             ps.setString(1, rmsbookingHardware.getFlag());
             ps.setString(2, rmsbookingHardware.getStatus());
             ps.setString(3, rmsbookingHardware.getModifiedBy());
@@ -179,7 +179,7 @@ public class RmsBookingHardwareDAO {
 
     public QueryResult updateRmsBookingHardwareForFlagAndStatusByBookingId(RmsBookingHardware rmsbookingHardware) {
         QueryResult queryResult = new QueryResult();
-        try (Connection conn = dataSource.getConnection(); PreparedStatement ps = conn.prepareStatement(SQL_UPDATE_RMS_BOOKING_HARDWARE_FOR_FLAG_AND_STATUS_BY_BOOKING_ID)) {
+        try ( Connection conn = dataSource.getConnection();  PreparedStatement ps = conn.prepareStatement(SQL_UPDATE_RMS_BOOKING_HARDWARE_FOR_FLAG_AND_STATUS_BY_BOOKING_ID)) {
             ps.setString(1, rmsbookingHardware.getFlag());
             ps.setString(2, rmsbookingHardware.getStatus());
             ps.setString(3, rmsbookingHardware.getModifiedBy());
@@ -195,7 +195,7 @@ public class RmsBookingHardwareDAO {
 
     public QueryResult deleteRmsBookingHardware(String rmsbookingHardwareId) {
         QueryResult queryResult = new QueryResult();
-        try (Connection conn = dataSource.getConnection(); PreparedStatement ps = conn.prepareStatement(SQL_DELETE_RMS_BOOKING_HARDWARE)) {
+        try ( Connection conn = dataSource.getConnection();  PreparedStatement ps = conn.prepareStatement(SQL_DELETE_RMS_BOOKING_HARDWARE)) {
             ps.setString(1, rmsbookingHardwareId);
             queryResult.setResult(ps.executeUpdate());
         } catch (SQLException e) {
@@ -207,7 +207,7 @@ public class RmsBookingHardwareDAO {
 
     public QueryResult updateRmsBookingHardwareByPkidAndBookingPkid(RmsBookingHardware rmsBookingHardware) {
         QueryResult queryResult = new QueryResult();
-        try (Connection conn = dataSource.getConnection(); PreparedStatement ps = conn.prepareStatement(SQL_UPDATE_RMS_BOOKING_HARDWARE_BY_PKID_AND_BOOKING_PKID)) {
+        try ( Connection conn = dataSource.getConnection();  PreparedStatement ps = conn.prepareStatement(SQL_UPDATE_RMS_BOOKING_HARDWARE_BY_PKID_AND_BOOKING_PKID)) {
             ps.setString(1, rmsBookingHardware.getItemType());
             ps.setString(2, rmsBookingHardware.getItemId());
             ps.setString(3, rmsBookingHardware.getItemPkid());
@@ -230,7 +230,7 @@ public class RmsBookingHardwareDAO {
 
     public QueryResult updateRmsBookingHardwareByBookingPkidItemTypeItemIdFlagZero(RmsBookingHardware rmsBookingHardware) {
         QueryResult queryResult = new QueryResult();
-        try (Connection conn = dataSource.getConnection(); PreparedStatement ps = conn.prepareStatement(SQL_UPDATE_RMS_BOOKING_HARDWARE_BY_BOOKING_PKID_ITEM_TYPE_ITEM_ID_FLAG_ZERO)) {
+        try ( Connection conn = dataSource.getConnection();  PreparedStatement ps = conn.prepareStatement(SQL_UPDATE_RMS_BOOKING_HARDWARE_BY_BOOKING_PKID_ITEM_TYPE_ITEM_ID_FLAG_ZERO)) {
             ps.setString(1, rmsBookingHardware.getItemType());
             ps.setString(2, rmsBookingHardware.getItemId());
             ps.setString(3, rmsBookingHardware.getItemPkid());
@@ -254,7 +254,7 @@ public class RmsBookingHardwareDAO {
 
     public QueryResult updateRmsBookingHardwareSubStatusByPkidAndBookingPkid(RmsBookingHardware rmsBookingHardware) {
         QueryResult queryResult = new QueryResult();
-        try (Connection conn = dataSource.getConnection(); PreparedStatement ps = conn.prepareStatement(SQL_UPDATE_RMS_BOOKING_HARDWARE_SUB_STATUS_BY_PKID_AND_BOOKING_PKID)) {
+        try ( Connection conn = dataSource.getConnection();  PreparedStatement ps = conn.prepareStatement(SQL_UPDATE_RMS_BOOKING_HARDWARE_SUB_STATUS_BY_PKID_AND_BOOKING_PKID)) {
             ps.setString(1, rmsBookingHardware.getSubStatus());
             ps.setString(2, rmsBookingHardware.getBookingPkid());
             ps.setString(3, rmsBookingHardware.getPkid());
@@ -268,7 +268,7 @@ public class RmsBookingHardwareDAO {
 
     public QueryResult updateRmsBookingHardwareStatus(RmsBookingHardware rmsBookingHardware) {
         QueryResult queryResult = new QueryResult();
-        try (Connection conn = dataSource.getConnection(); PreparedStatement ps = conn.prepareStatement(SQL_UPDATE_RMS_BOOKING_HARDWARE_STATUS)) {
+        try ( Connection conn = dataSource.getConnection();  PreparedStatement ps = conn.prepareStatement(SQL_UPDATE_RMS_BOOKING_HARDWARE_STATUS)) {
             ps.setString(1, rmsBookingHardware.getSubStatus());
             ps.setString(2, rmsBookingHardware.getFlag());
             ps.setString(3, rmsBookingHardware.getBookingPkid());
@@ -283,7 +283,7 @@ public class RmsBookingHardwareDAO {
 
     public QueryResult updateRmsBookingHardwareSubStatusById(RmsBookingHardware rmsBookingHardware) {
         QueryResult queryResult = new QueryResult();
-        try (Connection conn = dataSource.getConnection(); PreparedStatement ps = conn.prepareStatement(SQL_UPDATE_RMS_BOOKING_HARDWARE_SUB_STATUS_BY_ID)) {
+        try ( Connection conn = dataSource.getConnection();  PreparedStatement ps = conn.prepareStatement(SQL_UPDATE_RMS_BOOKING_HARDWARE_SUB_STATUS_BY_ID)) {
             ps.setString(1, rmsBookingHardware.getSubStatus());
             ps.setString(2, rmsBookingHardware.getId());
             queryResult.setResult(ps.executeUpdate());
@@ -296,7 +296,7 @@ public class RmsBookingHardwareDAO {
 
     public QueryResult updateRmsBookingHardwareLcQtyAndPcQtyByBookingPkidAndPkid(RmsBookingHardware rmsBookingHardware) {
         QueryResult queryResult = new QueryResult();
-        try (Connection conn = dataSource.getConnection(); PreparedStatement ps = conn.prepareStatement(SQL_UPDATE_RMS_BOOKING_HARDWARE_LC_QTY_AND_PC_QTY_BY_BOOKING_PKID_AND_PKID)) {
+        try ( Connection conn = dataSource.getConnection();  PreparedStatement ps = conn.prepareStatement(SQL_UPDATE_RMS_BOOKING_HARDWARE_LC_QTY_AND_PC_QTY_BY_BOOKING_PKID_AND_PKID)) {
             ps.setString(1, rmsBookingHardware.getLcQty());
             ps.setString(2, rmsBookingHardware.getPcQty());
             ps.setString(3, rmsBookingHardware.getBookingPkid());
@@ -311,7 +311,7 @@ public class RmsBookingHardwareDAO {
 
     public QueryResult updateRmsBookingHardwareFunctionalTestStatus(String status, String bookId) {
         QueryResult queryResult = new QueryResult();
-        try (Connection conn = dataSource.getConnection(); PreparedStatement ps = conn.prepareStatement(SQL_UPDATE_RMS_BOOKING_HARDWARE_FUNCTIONAL_TEST_STATUS)) {
+        try ( Connection conn = dataSource.getConnection();  PreparedStatement ps = conn.prepareStatement(SQL_UPDATE_RMS_BOOKING_HARDWARE_FUNCTIONAL_TEST_STATUS)) {
             ps.setString(1, status);
             ps.setString(2, bookId);
             queryResult.setResult(ps.executeUpdate());
@@ -336,9 +336,9 @@ public class RmsBookingHardwareDAO {
 
     public RmsBookingHardware getRmsBookingHardware(String rmsbookingHardwareId) {
         RmsBookingHardware rmsbookingHardware = null;
-        try (Connection conn = dataSource.getConnection(); PreparedStatement ps = conn.prepareStatement(SQL_GET_RMS_BOOKING_HARDWARE)) {
+        try ( Connection conn = dataSource.getConnection();  PreparedStatement ps = conn.prepareStatement(SQL_GET_RMS_BOOKING_HARDWARE)) {
             ps.setString(1, rmsbookingHardwareId);
-            try (ResultSet rs = ps.executeQuery()) {
+            try ( ResultSet rs = ps.executeQuery()) {
                 if (rs.next()) {
                     rmsbookingHardware = new RmsBookingHardware();
                     rmsbookingHardware.setId(rs.getString("id"));
@@ -368,9 +368,9 @@ public class RmsBookingHardwareDAO {
 
     public RmsBookingHardware getRmsBookingHardwareByBookingPkidForLoadCardFlagZero(String bookingPkid) {
         RmsBookingHardware rmsbookingHardware = null;
-        try (Connection conn = dataSource.getConnection(); PreparedStatement ps = conn.prepareStatement(SQL_GET_RMS_BOOKING_HARDWARE_BY_BOOKING_PKID_FOR_LOADCARD_FLAG_ZERO)) {
+        try ( Connection conn = dataSource.getConnection();  PreparedStatement ps = conn.prepareStatement(SQL_GET_RMS_BOOKING_HARDWARE_BY_BOOKING_PKID_FOR_LOADCARD_FLAG_ZERO)) {
             ps.setString(1, bookingPkid);
-            try (ResultSet rs = ps.executeQuery()) {
+            try ( ResultSet rs = ps.executeQuery()) {
                 if (rs.next()) {
                     rmsbookingHardware = new RmsBookingHardware();
                     rmsbookingHardware.setId(rs.getString("id"));
@@ -397,12 +397,12 @@ public class RmsBookingHardwareDAO {
         }
         return rmsbookingHardware;
     }
-    
+
     public RmsBookingHardware getRmsBookingHardwareByBookingPkidForLoadCardFlagOneAndZero(String bookingPkid) {
         RmsBookingHardware rmsbookingHardware = null;
-        try (Connection conn = dataSource.getConnection(); PreparedStatement ps = conn.prepareStatement(SQL_GET_RMS_BOOKING_HARDWARE_BY_BOOKING_PKID_FOR_LOADCARD_FLAG_ONE)) {
+        try ( Connection conn = dataSource.getConnection();  PreparedStatement ps = conn.prepareStatement(SQL_GET_RMS_BOOKING_HARDWARE_BY_BOOKING_PKID_FOR_LOADCARD_FLAG_ONE)) {
             ps.setString(1, bookingPkid);
-            try (ResultSet rs = ps.executeQuery()) {
+            try ( ResultSet rs = ps.executeQuery()) {
                 if (rs.next()) {
                     rmsbookingHardware = new RmsBookingHardware();
                     rmsbookingHardware.setId(rs.getString("id"));
@@ -432,9 +432,9 @@ public class RmsBookingHardwareDAO {
 
     public RmsBookingHardware getRmsBookingHardwareByBookingPkidForProgramCardFlagZero(String bookingPkid) {
         RmsBookingHardware rmsbookingHardware = null;
-        try (Connection conn = dataSource.getConnection(); PreparedStatement ps = conn.prepareStatement(SQL_GET_RMS_BOOKING_HARDWARE_BY_BOOKING_PKID_FOR_PROGRAMCARD_FLAG_ZERO)) {
+        try ( Connection conn = dataSource.getConnection();  PreparedStatement ps = conn.prepareStatement(SQL_GET_RMS_BOOKING_HARDWARE_BY_BOOKING_PKID_FOR_PROGRAMCARD_FLAG_ZERO)) {
             ps.setString(1, bookingPkid);
-            try (ResultSet rs = ps.executeQuery()) {
+            try ( ResultSet rs = ps.executeQuery()) {
                 if (rs.next()) {
                     rmsbookingHardware = new RmsBookingHardware();
                     rmsbookingHardware.setId(rs.getString("id"));
@@ -461,12 +461,12 @@ public class RmsBookingHardwareDAO {
         }
         return rmsbookingHardware;
     }
-    
+
     public RmsBookingHardware getRmsBookingHardwareByBookingPkidForProgramCardFlagOneAndZero(String bookingPkid) {
         RmsBookingHardware rmsbookingHardware = null;
-        try (Connection conn = dataSource.getConnection(); PreparedStatement ps = conn.prepareStatement(SQL_GET_RMS_BOOKING_HARDWARE_BY_BOOKING_PKID_FOR_PROGRAMCARD_FLAG_ONE)) {
+        try ( Connection conn = dataSource.getConnection();  PreparedStatement ps = conn.prepareStatement(SQL_GET_RMS_BOOKING_HARDWARE_BY_BOOKING_PKID_FOR_PROGRAMCARD_FLAG_ONE)) {
             ps.setString(1, bookingPkid);
-            try (ResultSet rs = ps.executeQuery()) {
+            try ( ResultSet rs = ps.executeQuery()) {
                 if (rs.next()) {
                     rmsbookingHardware = new RmsBookingHardware();
                     rmsbookingHardware.setId(rs.getString("id"));
@@ -496,10 +496,10 @@ public class RmsBookingHardwareDAO {
 
     public RmsBookingHardware getRmsBookingHardwareByBookingPkidAndItemPKid(String bookingPkid, String itemPkid) {
         RmsBookingHardware rmsbookingHardware = null;
-        try (Connection conn = dataSource.getConnection(); PreparedStatement ps = conn.prepareStatement(SQL_GET_RMS_BOOKING_HARDWARE_BY_BOOKING_PKID_AND_ITEM_PKID)) {
+        try ( Connection conn = dataSource.getConnection();  PreparedStatement ps = conn.prepareStatement(SQL_GET_RMS_BOOKING_HARDWARE_BY_BOOKING_PKID_AND_ITEM_PKID)) {
             ps.setString(1, bookingPkid);
             ps.setString(2, itemPkid);
-            try (ResultSet rs = ps.executeQuery()) {
+            try ( ResultSet rs = ps.executeQuery()) {
                 if (rs.next()) {
                     rmsbookingHardware = new RmsBookingHardware();
                     rmsbookingHardware.setId(rs.getString("id"));
@@ -529,10 +529,10 @@ public class RmsBookingHardwareDAO {
 
     public RmsBookingHardware getRmsBookingHardwareByBookingPkidAndItemPKidBibCard(String bookingPkid, String itemPkid) {
         RmsBookingHardware rmsbookingHardware = null;
-        try (Connection conn = dataSource.getConnection(); PreparedStatement ps = conn.prepareStatement(SQL_GET_RMS_BOOKING_HARDWARE_BY_BOOKING_PKID_AND_ITEM_PKID_BIB_CARD)) {
+        try ( Connection conn = dataSource.getConnection();  PreparedStatement ps = conn.prepareStatement(SQL_GET_RMS_BOOKING_HARDWARE_BY_BOOKING_PKID_AND_ITEM_PKID_BIB_CARD)) {
             ps.setString(1, bookingPkid);
             ps.setString(2, itemPkid);
-            try (ResultSet rs = ps.executeQuery()) {
+            try ( ResultSet rs = ps.executeQuery()) {
                 if (rs.next()) {
                     rmsbookingHardware = new RmsBookingHardware();
                     rmsbookingHardware.setId(rs.getString("id"));
@@ -562,10 +562,10 @@ public class RmsBookingHardwareDAO {
 
     public RmsBookingHardware getRmsBookingHardwareByBookingPkidAndPkid(String bookingPkid, String pkid) {
         RmsBookingHardware rmsbookingHardware = null;
-        try (Connection conn = dataSource.getConnection(); PreparedStatement ps = conn.prepareStatement(SQL_GET_RMS_BOOKING_HARDWARE_BY_BOOKING_PKID_AND_PKID)) {
+        try ( Connection conn = dataSource.getConnection();  PreparedStatement ps = conn.prepareStatement(SQL_GET_RMS_BOOKING_HARDWARE_BY_BOOKING_PKID_AND_PKID)) {
             ps.setString(1, bookingPkid);
             ps.setString(2, pkid);
-            try (ResultSet rs = ps.executeQuery()) {
+            try ( ResultSet rs = ps.executeQuery()) {
                 if (rs.next()) {
                     rmsbookingHardware = new RmsBookingHardware();
                     rmsbookingHardware.setId(rs.getString("id"));
@@ -595,9 +595,9 @@ public class RmsBookingHardwareDAO {
 
     public RmsBookingHardware getRmsBookingHardwareByPkid(String pkid) {
         RmsBookingHardware rmsbookingHardware = null;
-        try (Connection conn = dataSource.getConnection(); PreparedStatement ps = conn.prepareStatement(SQL_GET_RMS_BOOKING_HARDWARE_BY_PKID)) {
+        try ( Connection conn = dataSource.getConnection();  PreparedStatement ps = conn.prepareStatement(SQL_GET_RMS_BOOKING_HARDWARE_BY_PKID)) {
             ps.setString(1, pkid);
-            try (ResultSet rs = ps.executeQuery()) {
+            try ( ResultSet rs = ps.executeQuery()) {
                 if (rs.next()) {
                     rmsbookingHardware = new RmsBookingHardware();
                     rmsbookingHardware.setId(rs.getString("id"));
@@ -631,11 +631,11 @@ public class RmsBookingHardwareDAO {
 
     public RmsBookingHardware getRmsBookingHardwareBybookingPkidAndItemTypeAndItemIdAndFlagNE99(String bookingId, String itemType, String itemId) {
         RmsBookingHardware rmsbookingHardware = null;
-        try (Connection conn = dataSource.getConnection(); PreparedStatement ps = conn.prepareStatement(SQL_GET_RMS_BOOKING_HARDWARE_BY_BOOKING_PKID_AND_ITEM_TYPE_AND_ITEMID_AND_FLAG_NE99)) {
+        try ( Connection conn = dataSource.getConnection();  PreparedStatement ps = conn.prepareStatement(SQL_GET_RMS_BOOKING_HARDWARE_BY_BOOKING_PKID_AND_ITEM_TYPE_AND_ITEMID_AND_FLAG_NE99)) {
             ps.setString(1, bookingId);
             ps.setString(2, itemType);
             ps.setString(3, itemId);
-            try (ResultSet rs = ps.executeQuery()) {
+            try ( ResultSet rs = ps.executeQuery()) {
                 if (rs.next()) {
                     rmsbookingHardware = new RmsBookingHardware();
                     rmsbookingHardware.setId(rs.getString("id"));
@@ -666,9 +666,9 @@ public class RmsBookingHardwareDAO {
 
     public RmsBookingHardware getRmsBookingHardwareRemarksByBookingPkid(String bookingPkid) {
         RmsBookingHardware rmsbookingHardware = null;
-        try (Connection conn = dataSource.getConnection(); PreparedStatement ps = conn.prepareStatement(SQL_GET_RMS_BOOKING_HARDWARE_REMARKS_BY_BOOKING_PKID)) {
+        try ( Connection conn = dataSource.getConnection();  PreparedStatement ps = conn.prepareStatement(SQL_GET_RMS_BOOKING_HARDWARE_REMARKS_BY_BOOKING_PKID)) {
             ps.setString(1, bookingPkid);
-            try (ResultSet rs = ps.executeQuery()) {
+            try ( ResultSet rs = ps.executeQuery()) {
                 if (rs.next()) {
                     rmsbookingHardware = new RmsBookingHardware();
                     rmsbookingHardware.setItemId(rs.getString("item_id"));
@@ -693,7 +693,7 @@ public class RmsBookingHardwareDAO {
 
     public List<RmsBookingHardware> getRmsBookingHardwareList() {
         List<RmsBookingHardware> rmsbookingHardwareList = new ArrayList<>();
-        try (Connection conn = dataSource.getConnection(); PreparedStatement ps = conn.prepareStatement(SQL_GET_RMS_BOOKING_HARDWARE_LIST); ResultSet rs = ps.executeQuery()) {
+        try ( Connection conn = dataSource.getConnection();  PreparedStatement ps = conn.prepareStatement(SQL_GET_RMS_BOOKING_HARDWARE_LIST);  ResultSet rs = ps.executeQuery()) {
             while (rs.next()) {
                 RmsBookingHardware rmsbookingHardware = new RmsBookingHardware();
                 rmsbookingHardware.setId(rs.getString("id"));
@@ -723,9 +723,9 @@ public class RmsBookingHardwareDAO {
 
     public List<RmsBookingHardware> getRmsBookingHardwareListByBookingPkidWithFlagZero(String bookingPkid) {
         List<RmsBookingHardware> rmsbookingHardwareList = new ArrayList<>();
-        try (Connection conn = dataSource.getConnection(); PreparedStatement ps = conn.prepareStatement(SQL_GET_RMS_BOOKING_HARDWARE_LIST_BY_BOOKING_PKID_WITH_FLAG_ZERO)) {
+        try ( Connection conn = dataSource.getConnection();  PreparedStatement ps = conn.prepareStatement(SQL_GET_RMS_BOOKING_HARDWARE_LIST_BY_BOOKING_PKID_WITH_FLAG_ZERO)) {
             ps.setString(1, bookingPkid);
-            try (ResultSet rs = ps.executeQuery()) {
+            try ( ResultSet rs = ps.executeQuery()) {
                 while (rs.next()) {
                     RmsBookingHardware rmsbookingHardware = new RmsBookingHardware();
                     rmsbookingHardware.setId(rs.getString("id"));
@@ -756,9 +756,9 @@ public class RmsBookingHardwareDAO {
 
     public List<RmsBookingHardware> getRmsBookingHardwareListByBookingPkidWithFlagZeroAndStatusNotNA(String bookingPkid) {
         List<RmsBookingHardware> rmsbookingHardwareList = new ArrayList<>();
-        try (Connection conn = dataSource.getConnection(); PreparedStatement ps = conn.prepareStatement(SQL_GET_RMS_BOOKING_HARDWARE_LIST_BY_BOOKING_PKID_WITH_FLAG_ZERO_AND_STATUS_NOT_NA)) {
+        try ( Connection conn = dataSource.getConnection();  PreparedStatement ps = conn.prepareStatement(SQL_GET_RMS_BOOKING_HARDWARE_LIST_BY_BOOKING_PKID_WITH_FLAG_ZERO_AND_STATUS_NOT_NA)) {
             ps.setString(1, bookingPkid);
-            try (ResultSet rs = ps.executeQuery()) {
+            try ( ResultSet rs = ps.executeQuery()) {
                 while (rs.next()) {
                     RmsBookingHardware rmsbookingHardware = new RmsBookingHardware();
                     rmsbookingHardware.setId(rs.getString("id"));
@@ -789,9 +789,9 @@ public class RmsBookingHardwareDAO {
 
     public List<RmsBookingHardware> getRmsBookingHardwareListByBookingPkidWithFlagOneAndStatusNotNA(String bookingPkid) {
         List<RmsBookingHardware> rmsbookingHardwareList = new ArrayList<>();
-        try (Connection conn = dataSource.getConnection(); PreparedStatement ps = conn.prepareStatement(SQL_GET_RMS_BOOKING_HARDWARE_LIST_BY_BOOKING_PKID_WITH_FLAG_ONE_AND_STATUS_NOT_NA)) {
+        try ( Connection conn = dataSource.getConnection();  PreparedStatement ps = conn.prepareStatement(SQL_GET_RMS_BOOKING_HARDWARE_LIST_BY_BOOKING_PKID_WITH_FLAG_ONE_AND_STATUS_NOT_NA)) {
             ps.setString(1, bookingPkid);
-            try (ResultSet rs = ps.executeQuery()) {
+            try ( ResultSet rs = ps.executeQuery()) {
                 while (rs.next()) {
                     RmsBookingHardware rmsbookingHardware = new RmsBookingHardware();
                     rmsbookingHardware.setId(rs.getString("id"));
@@ -822,9 +822,9 @@ public class RmsBookingHardwareDAO {
 
     public List<RmsBookingHardware> getRmsBookingHardwareListByBookingPkidWithFlagZeroForHwReplacement(String bookingPkid) {
         List<RmsBookingHardware> rmsbookingHardwareList = new ArrayList<>();
-        try (Connection conn = dataSource.getConnection(); PreparedStatement ps = conn.prepareStatement(SQL_GET_RMS_BOOKING_HARDWARE_LIST_BY_BOOKING_PKID_WITH_FLAG_ZERO_FOR_HW_REPLACEMENT)) {
+        try ( Connection conn = dataSource.getConnection();  PreparedStatement ps = conn.prepareStatement(SQL_GET_RMS_BOOKING_HARDWARE_LIST_BY_BOOKING_PKID_WITH_FLAG_ZERO_FOR_HW_REPLACEMENT)) {
             ps.setString(1, bookingPkid);
-            try (ResultSet rs = ps.executeQuery()) {
+            try ( ResultSet rs = ps.executeQuery()) {
                 while (rs.next()) {
                     RmsBookingHardware rmsbookingHardware = new RmsBookingHardware();
                     rmsbookingHardware.setId(rs.getString("id"));
@@ -855,9 +855,9 @@ public class RmsBookingHardwareDAO {
 
     public List<RmsBookingHardware> getRmsBookingHardwareListByBookingPkidWithFlagZeroForHwReplacement2(String bookingPkid) {
         List<RmsBookingHardware> rmsbookingHardwareList = new ArrayList<>();
-        try (Connection conn = dataSource.getConnection(); PreparedStatement ps = conn.prepareStatement(SQL_GET_RMS_BOOKING_HARDWARE_LIST_BY_BOOKING_PKID_WITH_FLAG_ZERO_FOR_HW_REPLACEMENT_2)) {
+        try ( Connection conn = dataSource.getConnection();  PreparedStatement ps = conn.prepareStatement(SQL_GET_RMS_BOOKING_HARDWARE_LIST_BY_BOOKING_PKID_WITH_FLAG_ZERO_FOR_HW_REPLACEMENT_2)) {
             ps.setString(1, bookingPkid);
-            try (ResultSet rs = ps.executeQuery()) {
+            try ( ResultSet rs = ps.executeQuery()) {
                 while (rs.next()) {
                     RmsBookingHardware rmsbookingHardware = new RmsBookingHardware();
                     rmsbookingHardware.setId(rs.getString("id"));
@@ -889,9 +889,9 @@ public class RmsBookingHardwareDAO {
 
     public List<RmsBookingHardware> getRmsBookingHardwareListForMotherboardByBookingPkid(String bookingPkid) {
         List<RmsBookingHardware> rmsbookingHardwareList = new ArrayList<>();
-        try (Connection conn = dataSource.getConnection(); PreparedStatement ps = conn.prepareStatement(SQL_GET_RMS_BOOKING_HARDWARE_LIST_FOR_MOTHERBOARD_BY_BOOKING_PKID)) {
+        try ( Connection conn = dataSource.getConnection();  PreparedStatement ps = conn.prepareStatement(SQL_GET_RMS_BOOKING_HARDWARE_LIST_FOR_MOTHERBOARD_BY_BOOKING_PKID)) {
             ps.setString(1, bookingPkid);
-            try (ResultSet rs = ps.executeQuery()) {
+            try ( ResultSet rs = ps.executeQuery()) {
                 while (rs.next()) {
                     RmsBookingHardware rmsbookingHardware = new RmsBookingHardware();
                     rmsbookingHardware.setId(rs.getString("id"));
@@ -923,9 +923,9 @@ public class RmsBookingHardwareDAO {
 
     public List<RmsBookingHardware> getRmsBookingHardwareListForOtherHwByBookingPkid(String bookingPkid) {
         List<RmsBookingHardware> rmsbookingHardwareList = new ArrayList<>();
-        try (Connection conn = dataSource.getConnection(); PreparedStatement ps = conn.prepareStatement(SQL_GET_RMS_BOOKING_HARDWARE_LIST_FOR_OTHER_HW_BY_BOOKING_PKID)) {
+        try ( Connection conn = dataSource.getConnection();  PreparedStatement ps = conn.prepareStatement(SQL_GET_RMS_BOOKING_HARDWARE_LIST_FOR_OTHER_HW_BY_BOOKING_PKID)) {
             ps.setString(1, bookingPkid);
-            try (ResultSet rs = ps.executeQuery()) {
+            try ( ResultSet rs = ps.executeQuery()) {
                 while (rs.next()) {
                     RmsBookingHardware rmsbookingHardware = new RmsBookingHardware();
                     rmsbookingHardware.setId(rs.getString("id"));
@@ -956,10 +956,10 @@ public class RmsBookingHardwareDAO {
 
     public List<RmsBookingHardware> getRmsBookingForUnloading(String bookingPkid, String pkid) {
         List<RmsBookingHardware> rmsbookingHardwareList = new ArrayList<>();
-        try (Connection conn = dataSource.getConnection(); PreparedStatement ps = conn.prepareStatement(SQL_GET_RMS_BOOKING_FOR_UNLOADING)) {
+        try ( Connection conn = dataSource.getConnection();  PreparedStatement ps = conn.prepareStatement(SQL_GET_RMS_BOOKING_FOR_UNLOADING)) {
             ps.setString(1, bookingPkid);
             ps.setString(2, pkid);
-            try (ResultSet rs = ps.executeQuery()) {
+            try ( ResultSet rs = ps.executeQuery()) {
                 while (rs.next()) {
                     RmsBookingHardware rmsbookingHardware = new RmsBookingHardware();
                     rmsbookingHardware.setBookingPkid(rs.getString("booking_pkid"));
@@ -981,9 +981,9 @@ public class RmsBookingHardwareDAO {
 
     public List<RmsBookingHardware> getRmsHardwareList(String id) {
         List<RmsBookingHardware> rmsbookingHardwareList = new ArrayList<>();
-        try (Connection conn = dataSource.getConnection(); PreparedStatement ps = conn.prepareStatement(SQL_GET_RMS_HARDWARE_LIST)) {
+        try ( Connection conn = dataSource.getConnection();  PreparedStatement ps = conn.prepareStatement(SQL_GET_RMS_HARDWARE_LIST)) {
             ps.setString(1, id);
-            try (ResultSet rs = ps.executeQuery()) {
+            try ( ResultSet rs = ps.executeQuery()) {
                 while (rs.next()) {
                     RmsBookingHardware rmsbookingHardware = new RmsBookingHardware();
                     rmsbookingHardware.setId(rs.getString("id"));
@@ -1037,13 +1037,14 @@ public class RmsBookingHardwareDAO {
     private static final String SQL_GET_COUNT_BIB_IN_BY_MONTH_AND_YEAR = "SELECT COUNT(*) AS count FROM rms_booking_hardware ha WHERE ha.item_type = 'Motherboard' AND MONTH(ha.created_date) = ? AND YEAR(ha.created_date) = ? AND ha.flag != '99'";
     private static final String SQL_GET_COUNT_BIB_RELEASE_BY_MONTH_AND_YEAR = "SELECT COUNT(*) AS count FROM rms_booking_hardware ha WHERE ha.item_type = 'Motherboard' AND MONTH(ha.released_date) = ? AND YEAR(ha.released_date) = ? AND ha.flag != '99'";
     private static final String SQL_GET_COUNT_AVG_CIRCLE_TYPE_BY_MONTH_AND_YEAR = "SELECT COALESCE(ROUND(AVG(DATEDIFF(ha.released_date, ha.created_date)), 2), 0) AS avg_day_difference FROM rms_booking_hardware ha WHERE ha.item_type = 'Motherboard' AND MONTH(ha.created_date) = ? AND YEAR(ha.created_date) = ? AND ha.flag != '99' AND ha.released_date IS NOT NULL";
+    private static final String SQL_GET_COUNT_BIB_FLAG_ZERO_BY_BOOKINGPKID = "SELECT COUNT(*) AS count FROM rms_booking_hardware h WHERE h.booking_pkid = ? AND h.item_type = 'Motherboard' AND h.flag = '0'";
 
     public Integer getCountBookingId(String bookingId, String pkid) {
         Integer count = 0;
-        try (Connection conn = dataSource.getConnection(); PreparedStatement ps = conn.prepareStatement(SQL_GET_COUNT_BOOKING_ID)) {
+        try ( Connection conn = dataSource.getConnection();  PreparedStatement ps = conn.prepareStatement(SQL_GET_COUNT_BOOKING_ID)) {
             ps.setString(1, bookingId);
             ps.setString(2, pkid);
-            try (ResultSet rs = ps.executeQuery()) {
+            try ( ResultSet rs = ps.executeQuery()) {
                 if (rs.next()) {
                     count = rs.getInt("count");
                 }
@@ -1056,10 +1057,10 @@ public class RmsBookingHardwareDAO {
 
     public Integer getCountBookingIdFlagZero(String bookingId, String pkid) {
         Integer count = 0;
-        try (Connection conn = dataSource.getConnection(); PreparedStatement ps = conn.prepareStatement(SQL_GET_COUNT_BOOKING_ID_FLAG_ZERO)) {
+        try ( Connection conn = dataSource.getConnection();  PreparedStatement ps = conn.prepareStatement(SQL_GET_COUNT_BOOKING_ID_FLAG_ZERO)) {
             ps.setString(1, bookingId);
             ps.setString(2, pkid);
-            try (ResultSet rs = ps.executeQuery()) {
+            try ( ResultSet rs = ps.executeQuery()) {
                 if (rs.next()) {
                     count = rs.getInt("count");
                 }
@@ -1072,11 +1073,11 @@ public class RmsBookingHardwareDAO {
 
     public Integer getCountBookingIdWithItemTypeAndItemIdAndFlagNE99(String bookingId, String itemType, String itemId) {
         Integer count = 0;
-        try (Connection conn = dataSource.getConnection(); PreparedStatement ps = conn.prepareStatement(SQL_GET_COUNT_BOOKING_ID_WITH_ITEM_TYPE_AND_ITEM_ID_AND_FLAG_NE99)) {
+        try ( Connection conn = dataSource.getConnection();  PreparedStatement ps = conn.prepareStatement(SQL_GET_COUNT_BOOKING_ID_WITH_ITEM_TYPE_AND_ITEM_ID_AND_FLAG_NE99)) {
             ps.setString(1, bookingId);
             ps.setString(2, itemType);
             ps.setString(3, itemId);
-            try (ResultSet rs = ps.executeQuery()) {
+            try ( ResultSet rs = ps.executeQuery()) {
                 if (rs.next()) {
                     count = rs.getInt("count");
                 }
@@ -1089,11 +1090,11 @@ public class RmsBookingHardwareDAO {
 
     public Integer getCountBookingIdWithItemTypeAndItemIdAndFlagZero(String bookingId, String itemType, String itemId) {
         Integer count = 0;
-        try (Connection conn = dataSource.getConnection(); PreparedStatement ps = conn.prepareStatement(SQL_GET_COUNT_BOOKING_ID_WITH_ITEM_TYPE_AND_ITEM_ID_AND_FLAG_ZERO)) {
+        try ( Connection conn = dataSource.getConnection();  PreparedStatement ps = conn.prepareStatement(SQL_GET_COUNT_BOOKING_ID_WITH_ITEM_TYPE_AND_ITEM_ID_AND_FLAG_ZERO)) {
             ps.setString(1, bookingId);
             ps.setString(2, itemType);
             ps.setString(3, itemId);
-            try (ResultSet rs = ps.executeQuery()) {
+            try ( ResultSet rs = ps.executeQuery()) {
                 if (rs.next()) {
                     count = rs.getInt("count");
                 }
@@ -1106,11 +1107,11 @@ public class RmsBookingHardwareDAO {
 
     public Integer getCountBookingIdWithItemTypeAndItemIdFlag99(String bookingId, String itemType, String itemId) {
         Integer count = 0;
-        try (Connection conn = dataSource.getConnection(); PreparedStatement ps = conn.prepareStatement(SQL_GET_COUNT_BOOKING_ID_WITH_ITEM_TYPE_AND_ITEM_ID_FLAG_99)) {
+        try ( Connection conn = dataSource.getConnection();  PreparedStatement ps = conn.prepareStatement(SQL_GET_COUNT_BOOKING_ID_WITH_ITEM_TYPE_AND_ITEM_ID_FLAG_99)) {
             ps.setString(1, bookingId);
             ps.setString(2, itemType);
             ps.setString(3, itemId);
-            try (ResultSet rs = ps.executeQuery()) {
+            try ( ResultSet rs = ps.executeQuery()) {
                 if (rs.next()) {
                     count = rs.getInt("count");
                 }
@@ -1123,9 +1124,9 @@ public class RmsBookingHardwareDAO {
 
     public Integer getCountHwWithRemarksByBookingPkid(String bookingPkid) {
         Integer count = 0;
-        try (Connection conn = dataSource.getConnection(); PreparedStatement ps = conn.prepareStatement(SQL_GET_COUNT_HW_WITH_REMARKS_BY_BOOKING_PKID)) {
+        try ( Connection conn = dataSource.getConnection();  PreparedStatement ps = conn.prepareStatement(SQL_GET_COUNT_HW_WITH_REMARKS_BY_BOOKING_PKID)) {
             ps.setString(1, bookingPkid);
-            try (ResultSet rs = ps.executeQuery()) {
+            try ( ResultSet rs = ps.executeQuery()) {
                 if (rs.next()) {
                     count = rs.getInt("count");
                 }
@@ -1138,10 +1139,10 @@ public class RmsBookingHardwareDAO {
 
     public Integer getCountBookingPkidAndItemPkid(String bookingPkid, String itemPkid) {
         Integer count = 0;
-        try (Connection conn = dataSource.getConnection(); PreparedStatement ps = conn.prepareStatement(SQL_GET_COUNT_BOOKING_PKID_AND_ITEM_PKID)) {
+        try ( Connection conn = dataSource.getConnection();  PreparedStatement ps = conn.prepareStatement(SQL_GET_COUNT_BOOKING_PKID_AND_ITEM_PKID)) {
             ps.setString(1, bookingPkid);
             ps.setString(2, itemPkid);
-            try (ResultSet rs = ps.executeQuery()) {
+            try ( ResultSet rs = ps.executeQuery()) {
                 if (rs.next()) {
                     count = rs.getInt("count");
                 }
@@ -1154,10 +1155,10 @@ public class RmsBookingHardwareDAO {
 
     public Integer getCountBookingPkidAndItemPkidForBibCard(String bookingPkid, String itemPkid) {
         Integer count = 0;
-        try (Connection conn = dataSource.getConnection(); PreparedStatement ps = conn.prepareStatement(SQL_GET_COUNT_BOOKING_PKID_AND_ITEM_PKID_FOR_BIB_CARD)) {
+        try ( Connection conn = dataSource.getConnection();  PreparedStatement ps = conn.prepareStatement(SQL_GET_COUNT_BOOKING_PKID_AND_ITEM_PKID_FOR_BIB_CARD)) {
             ps.setString(1, bookingPkid);
             ps.setString(2, itemPkid);
-            try (ResultSet rs = ps.executeQuery()) {
+            try ( ResultSet rs = ps.executeQuery()) {
                 if (rs.next()) {
                     count = rs.getInt("count");
                 }
@@ -1170,10 +1171,10 @@ public class RmsBookingHardwareDAO {
 
     public Integer getCountBookingPkidAndPkidForMotherboard(String bookingPkid, String pkid) {
         Integer count = 0;
-        try (Connection conn = dataSource.getConnection(); PreparedStatement ps = conn.prepareStatement(SQL_GET_COUNT_BOOKING_PKID_AND_PKID_FOR_MOTHERBOARD)) {
+        try ( Connection conn = dataSource.getConnection();  PreparedStatement ps = conn.prepareStatement(SQL_GET_COUNT_BOOKING_PKID_AND_PKID_FOR_MOTHERBOARD)) {
             ps.setString(1, bookingPkid);
             ps.setString(2, pkid);
-            try (ResultSet rs = ps.executeQuery()) {
+            try ( ResultSet rs = ps.executeQuery()) {
                 if (rs.next()) {
                     count = rs.getInt("count");
                 }
@@ -1186,9 +1187,9 @@ public class RmsBookingHardwareDAO {
 
     public Integer getCountMotherboardByBookingPkidAndFlagNot99(String bookingPkid) {
         Integer count = 0;
-        try (Connection conn = dataSource.getConnection(); PreparedStatement ps = conn.prepareStatement(SQL_GET_COUNT_MOTHERBOARD_BY_BOOKING_PKID_AND_FLAG_NOT_99)) {
+        try ( Connection conn = dataSource.getConnection();  PreparedStatement ps = conn.prepareStatement(SQL_GET_COUNT_MOTHERBOARD_BY_BOOKING_PKID_AND_FLAG_NOT_99)) {
             ps.setString(1, bookingPkid);
-            try (ResultSet rs = ps.executeQuery()) {
+            try ( ResultSet rs = ps.executeQuery()) {
                 if (rs.next()) {
                     count = rs.getInt("count");
                 }
@@ -1201,9 +1202,9 @@ public class RmsBookingHardwareDAO {
 
     public Integer getCountMotherboardByBookingPkidAndFlagZero(String bookingPkid) {
         Integer count = 0;
-        try (Connection conn = dataSource.getConnection(); PreparedStatement ps = conn.prepareStatement(SQL_GET_COUNT_MOTHERBOARD_BY_BOOKING_PKID_AND_FLAG_ZERO)) {
+        try ( Connection conn = dataSource.getConnection();  PreparedStatement ps = conn.prepareStatement(SQL_GET_COUNT_MOTHERBOARD_BY_BOOKING_PKID_AND_FLAG_ZERO)) {
             ps.setString(1, bookingPkid);
-            try (ResultSet rs = ps.executeQuery()) {
+            try ( ResultSet rs = ps.executeQuery()) {
                 if (rs.next()) {
                     count = rs.getInt("count");
                 }
@@ -1216,9 +1217,9 @@ public class RmsBookingHardwareDAO {
 
     public Integer getCountMotherboardByBookingPkidAndPendingRelease(String bookingPkid) {
         Integer count = 0;
-        try (Connection conn = dataSource.getConnection(); PreparedStatement ps = conn.prepareStatement(SQL_GET_COUNT_MOTHERBOARD_BY_BOOKING_PKID_AND_PENDING_RELEASE)) {
+        try ( Connection conn = dataSource.getConnection();  PreparedStatement ps = conn.prepareStatement(SQL_GET_COUNT_MOTHERBOARD_BY_BOOKING_PKID_AND_PENDING_RELEASE)) {
             ps.setString(1, bookingPkid);
-            try (ResultSet rs = ps.executeQuery()) {
+            try ( ResultSet rs = ps.executeQuery()) {
                 if (rs.next()) {
                     count = rs.getInt("count");
                 }
@@ -1231,7 +1232,7 @@ public class RmsBookingHardwareDAO {
 
     public Integer getCountMotherboardReturnFromProduction() {
         Integer count = 0;
-        try (Connection conn = dataSource.getConnection(); PreparedStatement ps = conn.prepareStatement(SQL_GET_COUNT_MOTHERBOARD_RETURN_FROM_PRODUCTION); ResultSet rs = ps.executeQuery()) {
+        try ( Connection conn = dataSource.getConnection();  PreparedStatement ps = conn.prepareStatement(SQL_GET_COUNT_MOTHERBOARD_RETURN_FROM_PRODUCTION);  ResultSet rs = ps.executeQuery()) {
             if (rs.next()) {
                 count = rs.getInt("count");
             }
@@ -1243,9 +1244,9 @@ public class RmsBookingHardwareDAO {
 
     public Integer checkMotherboardData(String bookingId) {
         Integer count = 0;
-        try (Connection conn = dataSource.getConnection(); PreparedStatement ps = conn.prepareStatement(SQL_CHECK_MOTHERBOARD_DATA)) {
+        try ( Connection conn = dataSource.getConnection();  PreparedStatement ps = conn.prepareStatement(SQL_CHECK_MOTHERBOARD_DATA)) {
             ps.setString(1, bookingId);
-            try (ResultSet rs = ps.executeQuery()) {
+            try ( ResultSet rs = ps.executeQuery()) {
                 if (rs.next()) {
                     count = rs.getInt("count");
                 }
@@ -1258,9 +1259,9 @@ public class RmsBookingHardwareDAO {
 
     public Integer checkCardData(String bookingId) {
         Integer count = 0;
-        try (Connection conn = dataSource.getConnection(); PreparedStatement ps = conn.prepareStatement(SQL_CHECK_CARD_DATA)) {
+        try ( Connection conn = dataSource.getConnection();  PreparedStatement ps = conn.prepareStatement(SQL_CHECK_CARD_DATA)) {
             ps.setString(1, bookingId);
-            try (ResultSet rs = ps.executeQuery()) {
+            try ( ResultSet rs = ps.executeQuery()) {
                 if (rs.next()) {
                     count = rs.getInt("count");
                 }
@@ -1273,9 +1274,9 @@ public class RmsBookingHardwareDAO {
 
     public Integer countDataHardwareSemua(String bookingId) {
         Integer count = 0;
-        try (Connection conn = dataSource.getConnection(); PreparedStatement ps = conn.prepareStatement(SQL_COUNT_DATA_HARDWARE_SEMUA)) {
+        try ( Connection conn = dataSource.getConnection();  PreparedStatement ps = conn.prepareStatement(SQL_COUNT_DATA_HARDWARE_SEMUA)) {
             ps.setString(1, bookingId);
-            try (ResultSet rs = ps.executeQuery()) {
+            try ( ResultSet rs = ps.executeQuery()) {
                 if (rs.next()) {
                     count = rs.getInt("count");
                 }
@@ -1288,9 +1289,9 @@ public class RmsBookingHardwareDAO {
 
     public Integer countDataHardwareClosed(String bookingId) {
         Integer count = 0;
-        try (Connection conn = dataSource.getConnection(); PreparedStatement ps = conn.prepareStatement(SQL_COUNT_DATA_HARDWARE_CLOSED)) {
+        try ( Connection conn = dataSource.getConnection();  PreparedStatement ps = conn.prepareStatement(SQL_COUNT_DATA_HARDWARE_CLOSED)) {
             ps.setString(1, bookingId);
-            try (ResultSet rs = ps.executeQuery()) {
+            try ( ResultSet rs = ps.executeQuery()) {
                 if (rs.next()) {
                     count = rs.getInt("count");
                 }
@@ -1303,9 +1304,9 @@ public class RmsBookingHardwareDAO {
 
     public String getSptsPkidForItemIdLC(String bookingId) {
         String data = "";
-        try (Connection conn = dataSource.getConnection(); PreparedStatement ps = conn.prepareStatement(SQL_GET_SPTS_PKID_FOR_ITEM_ID_LC)) {
+        try ( Connection conn = dataSource.getConnection();  PreparedStatement ps = conn.prepareStatement(SQL_GET_SPTS_PKID_FOR_ITEM_ID_LC)) {
             ps.setString(1, bookingId);
-            try (ResultSet rs = ps.executeQuery()) {
+            try ( ResultSet rs = ps.executeQuery()) {
                 if (rs.next()) {
                     data = rs.getString("id");
                 }
@@ -1318,10 +1319,10 @@ public class RmsBookingHardwareDAO {
 
     public String getSptsPkidForItemIdMb(String bookingId, String pkId) {
         String data = "";
-        try (Connection conn = dataSource.getConnection(); PreparedStatement ps = conn.prepareStatement(SQL_GET_SPTS_PKID_FOR_ITEM_ID_MB)) {
+        try ( Connection conn = dataSource.getConnection();  PreparedStatement ps = conn.prepareStatement(SQL_GET_SPTS_PKID_FOR_ITEM_ID_MB)) {
             ps.setString(1, bookingId);
             ps.setString(2, pkId);
-            try (ResultSet rs = ps.executeQuery()) {
+            try ( ResultSet rs = ps.executeQuery()) {
                 if (rs.next()) {
                     data = rs.getString("item_pkid");
                 }
@@ -1334,10 +1335,10 @@ public class RmsBookingHardwareDAO {
 
     public String getLatestStatus(String bookingId, String pkId) {
         String data = "";
-        try (Connection conn = dataSource.getConnection(); PreparedStatement ps = conn.prepareStatement(SQL_GET_LATEST_STATUS)) {
+        try ( Connection conn = dataSource.getConnection();  PreparedStatement ps = conn.prepareStatement(SQL_GET_LATEST_STATUS)) {
             ps.setString(1, bookingId);
             ps.setString(2, pkId);
-            try (ResultSet rs = ps.executeQuery()) {
+            try ( ResultSet rs = ps.executeQuery()) {
                 if (rs.next()) {
                     data = rs.getString("status");
                 }
@@ -1350,9 +1351,9 @@ public class RmsBookingHardwareDAO {
 
     public String getMbMibItemIdFromGroupId(String groupId) {
         String data = "";
-        try (Connection conn = dataSource.getConnection(); PreparedStatement ps = conn.prepareStatement(SQL_GET_MB_MIB_ITEM_ID_FROM_GROUP_ID)) {
+        try ( Connection conn = dataSource.getConnection();  PreparedStatement ps = conn.prepareStatement(SQL_GET_MB_MIB_ITEM_ID_FROM_GROUP_ID)) {
             ps.setString(1, groupId);
-            try (ResultSet rs = ps.executeQuery()) {
+            try ( ResultSet rs = ps.executeQuery()) {
                 if (rs.next()) {
                     data = rs.getString("item_id");
                 }
@@ -1365,9 +1366,9 @@ public class RmsBookingHardwareDAO {
 
     public String getLcMibItemIdFromGroupId(String groupId) {
         String data = "";
-        try (Connection conn = dataSource.getConnection(); PreparedStatement ps = conn.prepareStatement(SQL_GET_LC_MIB_ITEM_ID_FROM_GROUP_ID)) {
+        try ( Connection conn = dataSource.getConnection();  PreparedStatement ps = conn.prepareStatement(SQL_GET_LC_MIB_ITEM_ID_FROM_GROUP_ID)) {
             ps.setString(1, groupId);
-            try (ResultSet rs = ps.executeQuery()) {
+            try ( ResultSet rs = ps.executeQuery()) {
                 if (rs.next()) {
                     data = rs.getString("item_id");
                 }
@@ -1380,10 +1381,10 @@ public class RmsBookingHardwareDAO {
 
     public Integer getCountBibInByMonthAndYear(String month, String year) {
         Integer count = 0;
-        try (Connection conn = dataSource.getConnection(); PreparedStatement ps = conn.prepareStatement(SQL_GET_COUNT_BIB_IN_BY_MONTH_AND_YEAR)) {
+        try ( Connection conn = dataSource.getConnection();  PreparedStatement ps = conn.prepareStatement(SQL_GET_COUNT_BIB_IN_BY_MONTH_AND_YEAR)) {
             ps.setString(1, month);
             ps.setString(2, year);
-            try (ResultSet rs = ps.executeQuery()) {
+            try ( ResultSet rs = ps.executeQuery()) {
                 if (rs.next()) {
                     count = rs.getInt("count");
                 }
@@ -1396,10 +1397,10 @@ public class RmsBookingHardwareDAO {
 
     public Integer getCountBibReleaseByMonthAndYear(String month, String year) {
         Integer count = 0;
-        try (Connection conn = dataSource.getConnection(); PreparedStatement ps = conn.prepareStatement(SQL_GET_COUNT_BIB_RELEASE_BY_MONTH_AND_YEAR)) {
+        try ( Connection conn = dataSource.getConnection();  PreparedStatement ps = conn.prepareStatement(SQL_GET_COUNT_BIB_RELEASE_BY_MONTH_AND_YEAR)) {
             ps.setString(1, month);
             ps.setString(2, year);
-            try (ResultSet rs = ps.executeQuery()) {
+            try ( ResultSet rs = ps.executeQuery()) {
                 if (rs.next()) {
                     count = rs.getInt("count");
                 }
@@ -1412,16 +1413,31 @@ public class RmsBookingHardwareDAO {
 
     public String getCountAvgCircleTypeByMonthAndYear(String month, String year) {
         String count = "";
-        try (Connection conn = dataSource.getConnection(); PreparedStatement ps = conn.prepareStatement(SQL_GET_COUNT_AVG_CIRCLE_TYPE_BY_MONTH_AND_YEAR)) {
+        try ( Connection conn = dataSource.getConnection();  PreparedStatement ps = conn.prepareStatement(SQL_GET_COUNT_AVG_CIRCLE_TYPE_BY_MONTH_AND_YEAR)) {
             ps.setString(1, month);
             ps.setString(2, year);
-            try (ResultSet rs = ps.executeQuery()) {
+            try ( ResultSet rs = ps.executeQuery()) {
                 if (rs.next()) {
                     count = rs.getString("avg_day_difference");
                 }
             }
         } catch (SQLException e) {
             LOGGER.error("Error retrieving average cycle time for month: {} and year: {}", month, year, e);
+        }
+        return count;
+    }
+
+    public Integer getCountBIBWithFlagZeroByBookingPKID(String bookingPkid) {
+        Integer count = 0;
+        try ( Connection conn = dataSource.getConnection();  PreparedStatement ps = conn.prepareStatement(SQL_GET_COUNT_BIB_FLAG_ZERO_BY_BOOKINGPKID)) {
+            ps.setString(1, bookingPkid);
+            try ( ResultSet rs = ps.executeQuery()) {
+                if (rs.next()) {
+                    count = rs.getInt("count");
+                }
+            }
+        } catch (SQLException e) {
+            LOGGER.error("Error retrieving Motherboard with Flag Zero with Booking Pkid : {}", bookingPkid, e);
         }
         return count;
     }

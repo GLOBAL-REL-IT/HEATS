@@ -54,6 +54,25 @@ public class RmsBookingDetail {
 
     private String loadingDate;
 
+    private String hwStatus;
+    private String jobStatus;
+
+    public String getHwStatus() {
+        return hwStatus;
+    }
+
+    public void setHwStatus(String hwStatus) {
+        this.hwStatus = hwStatus;
+    }
+
+    public String getJobStatus() {
+        return jobStatus;
+    }
+
+    public void setJobStatus(String jobStatus) {
+        this.jobStatus = jobStatus;
+    }
+
     public String getLoadingDate() {
         return loadingDate;
     }

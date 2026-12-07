@@ -366,6 +366,8 @@ public class HomeController {
 //                int countBookingId = rmsD.getCountBookingId(pkid);
                     int countBookingId = rmsD.getCountByRmsAndEvent(eqpt.getRmsNo(), eqpt.getEvent()); //modify by 16/04/26 (to include rows without booking no)
                     if (countBookingId == 0) { //insert
+                        
+                        eqpt.setJobStatus("Pending"); //new request 2 Dec 2026
                         rmsD = new RmsBookingDetailDAO();
                         QueryResult q = rmsD.insertRmsBookingDetail(eqpt);
                         countAdd += q.getResult();

@@ -296,6 +296,8 @@ public class RmsBookingDetailController {
 //                int countBookingId = rmsD.getCountBookingId(pkid);
                 int countBookingId = rmsD.getCountByRmsAndEvent(eqpt.getRmsNo(), eqpt.getEvent()); //modify by 16/04/26 (to include rows without booking no)
                 if (countBookingId == 0) { //insert
+
+                    eqpt.setJobStatus("Pending"); //new request 2 Dec 2026
                     rmsD = new RmsBookingDetailDAO();
                     QueryResult q = rmsD.insertRmsBookingDetail(eqpt);
                     countAdd += q.getResult();
@@ -349,7 +351,6 @@ public class RmsBookingDetailController {
 //                                QueryResult logQ = logD.insertRmsBookingLog(log);
 //                            }
 //                        }
-
                     }
 
                 }
@@ -781,7 +782,13 @@ public class RmsBookingDetailController {
 //                                    RmsBookingHardware rmsB = rmsBH.getRmsBookingHardwareByPkid(Integer.toString(getItemByParamV.getJSONObject(i).getInt("pkid")));
                                     RmsBookingHardware rmsB = rmsBH.getRmsBookingHardwareBybookingPkidAndItemTypeAndItemIdAndFlagNE99(Integer.toString(getItemByParamV.getJSONObject(i).getInt("booking_pkid")), rmsH.getItemType(), rmsH.getItemId());
 //                                    LOGGER.info("rmsB.getSubStatus(): " + rmsB.getSubStatus());
-                                    rmsH.setSubStatus(rmsB.getSubStatus());
+                                    if (rmsB.getSubStatus() == null || rmsB.getSubStatus().trim().isEmpty()) {
+                                        // null, "", or spaces only
+                                        rmsH.setSubStatus("Pending HW Registration"); //if substatus is null before due to not available
+                                    } else {
+                                        rmsH.setSubStatus(rmsB.getSubStatus());
+                                    }
+
                                 } else {
                                     rmsH.setSubStatus("Pending HW Registration");
                                 }
@@ -7549,6 +7556,90 @@ public class RmsBookingDetailController {
         } else {
             // BOLE UPDATE NANTI
         }
+    }
+
+    public void updateJobStatus(String bookingPkid, String jobStatus) throws SQLException {
+
+        //job status = Pending , Hold, In Process, Released, Released from MPE
+        //check if bookingPkid is exist
+        RmsBookingDetailDAO detailD = new RmsBookingDetailDAO();
+        int countBookingPkid = detailD.getCountBookingId(bookingPkid);
+
+        if (countBookingPkid == 1) {
+
+            //check current status for bookingPKid
+            detailD = new RmsBookingDetailDAO();
+            RmsBookingDetail rmsBookingDetail = detailD.getRmsBookingDetailByBookingPkid(bookingPkid);
+
+            if (null != jobStatus) {
+                switch (jobStatus) {
+                    case "In Process":
+                        if (rmsBookingDetail.getJobStatus().contains("Pending")) { //only update if status pending ; dont update if status = Hold || In Process
+
+                            RmsBookingDetail detail = new RmsBookingDetail();
+                            detail.setBookingPkid(bookingPkid);
+                            detail.setJobStatus(jobStatus);
+                            detailD = new RmsBookingDetailDAO();
+                            QueryResult q = detailD.updateRmsBookingDetailForJobStatusByBookingPkid(detail);
+
+                        } else {
+                            //do nothing
+                        }
+                        break;
+                    case "Hold": {
+                        RmsBookingDetail detail = new RmsBookingDetail();
+                        detail.setBookingPkid(bookingPkid);
+                        detail.setJobStatus(jobStatus);
+                        detailD = new RmsBookingDetailDAO();
+                        QueryResult q = detailD.updateRmsBookingDetailForJobStatusByBookingPkid(detail);
+                        break;
+                    }
+                    case "Released Bulk": {
+                        //from released all button
+
+                        RmsBookingDetail detail = new RmsBookingDetail();
+                        detail.setBookingPkid(bookingPkid);
+                        detail.setJobStatus("Released");
+                        detailD = new RmsBookingDetailDAO();
+                        QueryResult q = detailD.updateRmsBookingDetailForJobStatusByBookingPkid(detail);
+                        break;
+                    }
+                    case "Released Single":
+                        //release single by BIB group
+
+                        RmsBookingHardwareDAO hD = new RmsBookingHardwareDAO();
+                        Integer countBibFlagZero = hD.getCountBIBWithFlagZeroByBookingPKID(bookingPkid);
+                        if (countBibFlagZero == 0) { //only update if all BIB has been released
+
+                            RmsBookingDetail detail = new RmsBookingDetail();
+                            detail.setBookingPkid(bookingPkid);
+                            detail.setJobStatus("Released");
+                            detailD = new RmsBookingDetailDAO();
+                            QueryResult q = detailD.updateRmsBookingDetailForJobStatusByBookingPkid(detail);
+
+                        } else {
+                            //do nothing
+                        }
+                        break;
+                    case "Released from MPE": {
+                        //update from MPE module
+
+                        RmsBookingDetail detail = new RmsBookingDetail();
+                        detail.setBookingPkid(bookingPkid);
+                        detail.setJobStatus("In Process");
+                        detailD = new RmsBookingDetailDAO();
+                        QueryResult q = detailD.updateRmsBookingDetailForJobStatusByBookingPkid(detail);
+                        break;
+                    }
+                    default:
+                        break;
+                }
+            }
+
+        } else {
+            LOGGER.info("Booking Pkid not found : " + bookingPkid);
+        }
+
     }
 
 }
