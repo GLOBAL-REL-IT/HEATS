@@ -901,84 +901,83 @@ public class MaverickController {
     ) throws IOException, SQLException {
 
         if (mibItemId == null || mibItemId.trim().isEmpty()) {
-            LOGGER.info("DEKAT SINI SEMUA KOSONG");
             return "redirect:/maverick/list";
         } else {
-            LOGGER.info("SINI DAPAT DA VALUE");
+            
         }
 
-        LOGGER.info("KITA NK MASUK KE DALAM FUNCTION SAVE VM YANG BARU - SELEPAS MAVERICK");
-        LOGGER.info("itemStatus                 ::: " + itemStatus);
-        LOGGER.info("pcb                        ::: " + pcb);
-        LOGGER.info("pcbReject                  ::: " + pcbReject);
-        LOGGER.info("handle                     ::: " + handle);
-        LOGGER.info("handleReject               ::: " + handleReject);
-        LOGGER.info("metalFrame                 ::: " + metalFrame);
-        LOGGER.info("metalFrameReject           ::: " + metalFrameReject);
-        LOGGER.info("hardwareFasterners         ::: " + hardwareFasterners);
-        LOGGER.info("hardwareFasternersReject   ::: " + hardwareFasternersReject);
-        LOGGER.info("clipHolder                 ::: " + clipHolder);
-        LOGGER.info("clipHolderReject           ::: " + clipHolderReject);
-        LOGGER.info("pcbEdgeFinger              ::: " + pcbEdgeFinger);
-        LOGGER.info("pcbEdgeFingerReject        ::: " + pcbEdgeFingerReject);
-        LOGGER.info("connector                  ::: " + connector);
-        LOGGER.info("connectorReject            ::: " + connectorReject);
-        LOGGER.info("dutSockets                 ::: " + dutSockets);
-        LOGGER.info("dutSocketsReject           ::: " + dutSocketsReject);
-        LOGGER.info("edgeMbBanana               ::: " + edgeMbBanana);
-        LOGGER.info("edgeMbBananaReject         ::: " + edgeMbBananaReject);
-        LOGGER.info("electComponent             ::: " + electComponent);
-        LOGGER.info("electComponentReject       ::: " + electComponentReject);
-        LOGGER.info("solderJoint                ::: " + solderJoint);
-        LOGGER.info("solderJointReject          ::: " + solderJointReject);
-        LOGGER.info("winConnector               ::: " + winConnector);
-        LOGGER.info("winConnectorReject         ::: " + winConnectorReject);
-        LOGGER.info("teflonConnector            ::: " + teflonConnector);
-        LOGGER.info("teflonConnectorReject      ::: " + teflonConnectorReject);
-        LOGGER.info("pogoReceptaclesPin         ::: " + pogoReceptaclesPin);
-        LOGGER.info("pogoReceptaclesPinReject   ::: " + pogoReceptaclesPinReject);
-        LOGGER.info("cableWiredCopperWire       ::: " + cableWiredCopperWire);
-        LOGGER.info("cableWiredCopperWireReject ::: " + cableWiredCopperWireReject);
-        LOGGER.info("labelIdentification        ::: " + labelIdentification);
-        LOGGER.info("labelIdentificationReject  ::: " + labelIdentificationReject);
-        LOGGER.info("remarks                    ::: " + remarks);
-        LOGGER.info("pcbRejectQty               ::: " + pcbRejectQty);
-        LOGGER.info("pcbRejectUpload            ::: " + pcbRejectUpload);
-        LOGGER.info("handleRejectQty            ::: " + handleRejectQty);
-        LOGGER.info("handleRejectUpload         ::: " + handleRejectUpload);
-        LOGGER.info("metalFrameRejectQty        ::: " + metalFrameRejectQty);
-        LOGGER.info("metalFrameRejectUpload     ::: " + metalFrameRejectUpload);
-        LOGGER.info("hardwareFasternersRejectQty    ::: " + hardwareFasternersRejectQty);
-        LOGGER.info("hardwareFasternersRejectUpload ::: " + hardwareFasternersRejectUpload);
-        LOGGER.info("clipHolderRejectQty            ::: " + clipHolderRejectQty);
-        LOGGER.info("clipHolderRejectUpload         ::: " + clipHolderRejectUpload);
-        LOGGER.info("pcbEdgeFingerRejectQty         ::: " + pcbEdgeFingerRejectQty);
-        LOGGER.info("pcbEdgeFingerRejectUpload      ::: " + pcbEdgeFingerRejectUpload);
-        LOGGER.info("connectorRejectQty             ::: " + connectorRejectQty);
-        LOGGER.info("connectorRejectUpload          ::: " + connectorRejectUpload);
-        LOGGER.info("dutSocketsRejectQty            ::: " + dutSocketsRejectQty);
-        LOGGER.info("dutSocketsRejectUpload         ::: " + dutSocketsRejectUpload);
-        LOGGER.info("edgeMbBananaRejectQty          ::: " + edgeMbBananaRejectQty);
-        LOGGER.info("edgeMbBananaRejectUpload       ::: " + edgeMbBananaRejectUpload);
-        LOGGER.info("electComponentRejectQty        ::: " + electComponentRejectQty);
-        LOGGER.info("electComponentRejectUpload     ::: " + electComponentRejectUpload);
-        LOGGER.info("solderJointRejectQty           ::: " + solderJointRejectQty);
-        LOGGER.info("solderJointRejectUpload        ::: " + solderJointRejectUpload);
-        LOGGER.info("winConnectorRejectQty          ::: " + winConnectorRejectQty);
-        LOGGER.info("winConnectorRejectUpload       ::: " + winConnectorRejectUpload);
-        LOGGER.info("teflonConnectorRejectQty       ::: " + teflonConnectorRejectQty);
-        LOGGER.info("teflonConnectorRejectUpload    ::: " + teflonConnectorRejectUpload);
-        LOGGER.info("pogoReceptaclesPinRejectQty    ::: " + pogoReceptaclesPinRejectQty);
-        LOGGER.info("pogoReceptaclesPinRejectUpload ::: " + pogoReceptaclesPinRejectUpload);
-        LOGGER.info("cableWiredCopperWireRejectQty  ::: " + cableWiredCopperWireRejectQty);
-        LOGGER.info("cableWiredCopperWireRejectUpload   ::: " + cableWiredCopperWireRejectUpload);
-        LOGGER.info("labelIdentificationRejectQty       ::: " + labelIdentificationRejectQty);
-        LOGGER.info("labelIdentificationRejectUpload    ::: " + labelIdentificationRejectUpload);
-
-        LOGGER.info("MIB ITEM ID     :::: " + mibItemId);
-        LOGGER.info("MODULE          :::: " + module);
-        LOGGER.info("MAVERICK ID     :::: " + maverickId);
-        LOGGER.info("itemStatus      :::: " + itemStatus);
+//        LOGGER.info("KITA NK MASUK KE DALAM FUNCTION SAVE VM YANG BARU - SELEPAS MAVERICK");
+//        LOGGER.info("itemStatus                 ::: " + itemStatus);
+//        LOGGER.info("pcb                        ::: " + pcb);
+//        LOGGER.info("pcbReject                  ::: " + pcbReject);
+//        LOGGER.info("handle                     ::: " + handle);
+//        LOGGER.info("handleReject               ::: " + handleReject);
+//        LOGGER.info("metalFrame                 ::: " + metalFrame);
+//        LOGGER.info("metalFrameReject           ::: " + metalFrameReject);
+//        LOGGER.info("hardwareFasterners         ::: " + hardwareFasterners);
+//        LOGGER.info("hardwareFasternersReject   ::: " + hardwareFasternersReject);
+//        LOGGER.info("clipHolder                 ::: " + clipHolder);
+//        LOGGER.info("clipHolderReject           ::: " + clipHolderReject);
+//        LOGGER.info("pcbEdgeFinger              ::: " + pcbEdgeFinger);
+//        LOGGER.info("pcbEdgeFingerReject        ::: " + pcbEdgeFingerReject);
+//        LOGGER.info("connector                  ::: " + connector);
+//        LOGGER.info("connectorReject            ::: " + connectorReject);
+//        LOGGER.info("dutSockets                 ::: " + dutSockets);
+//        LOGGER.info("dutSocketsReject           ::: " + dutSocketsReject);
+//        LOGGER.info("edgeMbBanana               ::: " + edgeMbBanana);
+//        LOGGER.info("edgeMbBananaReject         ::: " + edgeMbBananaReject);
+//        LOGGER.info("electComponent             ::: " + electComponent);
+//        LOGGER.info("electComponentReject       ::: " + electComponentReject);
+//        LOGGER.info("solderJoint                ::: " + solderJoint);
+//        LOGGER.info("solderJointReject          ::: " + solderJointReject);
+//        LOGGER.info("winConnector               ::: " + winConnector);
+//        LOGGER.info("winConnectorReject         ::: " + winConnectorReject);
+//        LOGGER.info("teflonConnector            ::: " + teflonConnector);
+//        LOGGER.info("teflonConnectorReject      ::: " + teflonConnectorReject);
+//        LOGGER.info("pogoReceptaclesPin         ::: " + pogoReceptaclesPin);
+//        LOGGER.info("pogoReceptaclesPinReject   ::: " + pogoReceptaclesPinReject);
+//        LOGGER.info("cableWiredCopperWire       ::: " + cableWiredCopperWire);
+//        LOGGER.info("cableWiredCopperWireReject ::: " + cableWiredCopperWireReject);
+//        LOGGER.info("labelIdentification        ::: " + labelIdentification);
+//        LOGGER.info("labelIdentificationReject  ::: " + labelIdentificationReject);
+//        LOGGER.info("remarks                    ::: " + remarks);
+//        LOGGER.info("pcbRejectQty               ::: " + pcbRejectQty);
+//        LOGGER.info("pcbRejectUpload            ::: " + pcbRejectUpload);
+//        LOGGER.info("handleRejectQty            ::: " + handleRejectQty);
+//        LOGGER.info("handleRejectUpload         ::: " + handleRejectUpload);
+//        LOGGER.info("metalFrameRejectQty        ::: " + metalFrameRejectQty);
+//        LOGGER.info("metalFrameRejectUpload     ::: " + metalFrameRejectUpload);
+//        LOGGER.info("hardwareFasternersRejectQty    ::: " + hardwareFasternersRejectQty);
+//        LOGGER.info("hardwareFasternersRejectUpload ::: " + hardwareFasternersRejectUpload);
+//        LOGGER.info("clipHolderRejectQty            ::: " + clipHolderRejectQty);
+//        LOGGER.info("clipHolderRejectUpload         ::: " + clipHolderRejectUpload);
+//        LOGGER.info("pcbEdgeFingerRejectQty         ::: " + pcbEdgeFingerRejectQty);
+//        LOGGER.info("pcbEdgeFingerRejectUpload      ::: " + pcbEdgeFingerRejectUpload);
+//        LOGGER.info("connectorRejectQty             ::: " + connectorRejectQty);
+//        LOGGER.info("connectorRejectUpload          ::: " + connectorRejectUpload);
+//        LOGGER.info("dutSocketsRejectQty            ::: " + dutSocketsRejectQty);
+//        LOGGER.info("dutSocketsRejectUpload         ::: " + dutSocketsRejectUpload);
+//        LOGGER.info("edgeMbBananaRejectQty          ::: " + edgeMbBananaRejectQty);
+//        LOGGER.info("edgeMbBananaRejectUpload       ::: " + edgeMbBananaRejectUpload);
+//        LOGGER.info("electComponentRejectQty        ::: " + electComponentRejectQty);
+//        LOGGER.info("electComponentRejectUpload     ::: " + electComponentRejectUpload);
+//        LOGGER.info("solderJointRejectQty           ::: " + solderJointRejectQty);
+//        LOGGER.info("solderJointRejectUpload        ::: " + solderJointRejectUpload);
+//        LOGGER.info("winConnectorRejectQty          ::: " + winConnectorRejectQty);
+//        LOGGER.info("winConnectorRejectUpload       ::: " + winConnectorRejectUpload);
+//        LOGGER.info("teflonConnectorRejectQty       ::: " + teflonConnectorRejectQty);
+//        LOGGER.info("teflonConnectorRejectUpload    ::: " + teflonConnectorRejectUpload);
+//        LOGGER.info("pogoReceptaclesPinRejectQty    ::: " + pogoReceptaclesPinRejectQty);
+//        LOGGER.info("pogoReceptaclesPinRejectUpload ::: " + pogoReceptaclesPinRejectUpload);
+//        LOGGER.info("cableWiredCopperWireRejectQty  ::: " + cableWiredCopperWireRejectQty);
+//        LOGGER.info("cableWiredCopperWireRejectUpload   ::: " + cableWiredCopperWireRejectUpload);
+//        LOGGER.info("labelIdentificationRejectQty       ::: " + labelIdentificationRejectQty);
+//        LOGGER.info("labelIdentificationRejectUpload    ::: " + labelIdentificationRejectUpload);
+//
+//        LOGGER.info("MIB ITEM ID     :::: " + mibItemId);
+//        LOGGER.info("MODULE          :::: " + module);
+//        LOGGER.info("MAVERICK ID     :::: " + maverickId);
+//        LOGGER.info("itemStatus      :::: " + itemStatus);
 
 //        saveAndSetFile(pcbRejectUpload, "pcb", q.getGeneratedKey(), itemVm::setPcbRejectUpload);
         String finalStatus = "";
@@ -1013,16 +1012,23 @@ public class MaverickController {
         
         ItemMaverickDAO mavdao = new ItemMaverickDAO();
         ItemMaverick maverick = mavdao.getItemMaverickById(maverickId);
+        String check1 = "";
+        String check2 = "";
         
         if (maverick == null) {
             redirectAttrs.addFlashAttribute("error", "Maverick data is not found. Pls contact system admin. Maverick ID :: " + maverickId);
             return "redirect:/maverick/redo/"+maverickId;
         } else {
-            String check1 = maverick.getDisposition1();
-            if (check1 == null) {
+            check1 = maverick.getDisposition1();
+            if (check1 == null || check1.trim().isEmpty()) {
                 modul = "Maverick (Disposition 1)";
             } else {
-                modul = "Maverick (Disposition 2)";
+                check2 = maverick.getDisposition2();
+                if (check2 == null || check2.trim().isEmpty()) {
+                    modul = "Maverick (Disposition 2)";
+                } else {
+                    modul = "Maverick (Complete Disposition) - Sent for Scrap";
+                }
             }
         }
 
@@ -1086,6 +1092,8 @@ public class MaverickController {
         ItemVisualInspectionDAO itemVmD = new ItemVisualInspectionDAO();
         QueryResult q = itemVmD.insertItemVisualInspection(itemVm);
 
+        /*
+        // COMMENT BECAUSE WE DO NOT USE THE EMAIL SENT FUNCTION
         emailBodyFail += processRejectItem(pcb, pcbRejectQty, pcbReject, "PCB", itemVm::setPcbRejectQty, emailBodyFail);
         emailBodyFail += processRejectItem(handle, handleRejectQty, handleReject, "Handle", itemVm::setHandleRejectQty, emailBodyFail);
         emailBodyFail += processRejectItem(metalFrame, metalFrameRejectQty, metalFrameReject, "MetalFrame", itemVm::setMetalFrameRejectQty, emailBodyFail);
@@ -1102,25 +1110,27 @@ public class MaverickController {
         emailBodyFail += processRejectItem(pogoReceptaclesPin, pogoReceptaclesPinRejectQty, pogoReceptaclesPinReject, "Pogo / Receptacles Pin", itemVm::setPogoReceptaclesPinRejectQty, emailBodyFail);
         emailBodyFail += processRejectItem(cableWiredCopperWire, cableWiredCopperWireRejectQty, cableWiredCopperWireReject, "Cable/Wired/Copper Wire", itemVm::setCableWiredCopperWireRejectQty, emailBodyFail);
         emailBodyFail += processRejectItem(labelIdentification, labelIdentificationRejectQty, labelIdentificationReject, "Label & Identification", itemVm::setLabelIdentificationRejectQty, emailBodyFail);
+        */
 
-        LOGGER.info("ALL THE STATUS WE WANT TO CHECK");
-        LOGGER.info("pcd                        :::: " + pcb);
-        LOGGER.info("handle                     :::: " + handle);
-        LOGGER.info("metalFrame                 :::: " + metalFrame);
-        LOGGER.info("hardwareFasterners         :::: " + hardwareFasterners);
-        LOGGER.info("clipHolder                 :::: " + clipHolder);
-        LOGGER.info("pcbEdgeFinger              :::: " + pcbEdgeFinger);
-        LOGGER.info("connector                  :::: " + connector);
-        LOGGER.info("dutSockets                 :::: " + dutSockets);
-        LOGGER.info("edgeMbBanana               :::: " + edgeMbBanana);
-        LOGGER.info("electComponent             :::: " + electComponent);
-        LOGGER.info("solderJoint                :::: " + solderJoint);
-        LOGGER.info("winConnector               :::: " + winConnector);
-        LOGGER.info("teflonConnector            :::: " + teflonConnector);
-        LOGGER.info("pogoReceptaclesPin         :::: " + pogoReceptaclesPin);
-        LOGGER.info("cableWiredCopperWire       :::: " + cableWiredCopperWire);
-        LOGGER.info("labelIdentification        :::: " + labelIdentification);
+//        LOGGER.info("ALL THE STATUS WE WANT TO CHECK");
+//        LOGGER.info("pcd                        :::: " + pcb);
+//        LOGGER.info("handle                     :::: " + handle);
+//        LOGGER.info("metalFrame                 :::: " + metalFrame);
+//        LOGGER.info("hardwareFasterners         :::: " + hardwareFasterners);
+//        LOGGER.info("clipHolder                 :::: " + clipHolder);
+//        LOGGER.info("pcbEdgeFinger              :::: " + pcbEdgeFinger);
+//        LOGGER.info("connector                  :::: " + connector);
+//        LOGGER.info("dutSockets                 :::: " + dutSockets);
+//        LOGGER.info("edgeMbBanana               :::: " + edgeMbBanana);
+//        LOGGER.info("electComponent             :::: " + electComponent);
+//        LOGGER.info("solderJoint                :::: " + solderJoint);
+//        LOGGER.info("winConnector               :::: " + winConnector);
+//        LOGGER.info("teflonConnector            :::: " + teflonConnector);
+//        LOGGER.info("pogoReceptaclesPin         :::: " + pogoReceptaclesPin);
+//        LOGGER.info("cableWiredCopperWire       :::: " + cableWiredCopperWire);
+//        LOGGER.info("labelIdentification        :::: " + labelIdentification);
 
+        // DO THIS ONLY IF THE VISUAL INSPECTION DATA IS PROPERLY SAVED
         if (!"0".equals(q.getGeneratedKey())) {
             itemVm = new ItemVisualInspection();
             Long uploadId = Long.parseLong(q.getGeneratedKey());
@@ -1149,13 +1159,38 @@ public class MaverickController {
             //update Item DB - START
             String status = "";
             if ("Fail".equals(finalStatus)) {
-                status = "Failed Visual Inspection - Waiting Maverick CA";
-                flag = "0";
+                boolean disposition1Empty = check1 == null || check1.trim().isEmpty();
+                boolean disposition2Empty = check2 == null || check2.trim().isEmpty();
+
+                if (disposition1Empty || disposition2Empty) {
+                    status = "Failed Visual Inspection - Waiting Maverick CA";
+                    flag = "0";
+                } else {
+                    status = "Failed Visual Inspection - Sent for Scrap";
+                    flag = "1";
+                    // ADD SCRAP DATA - BECAUSE ALREADY DISPOSITION 2 TIMES
+                    ItemScrapDAO isdao = new ItemScrapDAO();
+                    ItemScrap scrap = new ItemScrap();
+
+                    scrap.setMibItemId(mibItemId);
+                    scrap.setGroupId("0");
+                    scrap.setModule(modul);
+                    scrap.setSubModule("Failed Visual Inspection");
+                    scrap.setStatus(status);
+                    scrap.setRemark(status);
+                    scrap.setCreatedBy(userSession.getFullname());
+                    scrap.setFlag("0");
+
+                    isdao = new ItemScrapDAO();
+                    isdao.insertScrap(scrap);
+                }
+//                status = "Failed Visual Inspection - Waiting Maverick CA";
+                // BOLE LETAK SEND EMAIL DEKAT SINI - SINCE DEKAT SINI DIA FAILED, TAK PERLU CHECK LAGI SEKALI
             } else {
                 status = getCurrentStatusInMaverick(mibItemId);
                 if (status.equals("Good")) {
                     flag = "1";
-//                    insertSPTSData(mibItemId, userSession.getFullname()); //insert to SPTS if no functional test
+                    insertSPTSData(mibItemId, userSession.getFullname()); //insert to SPTS if no functional test
                 } else {
                     flag = "0";
                 }
@@ -1183,10 +1218,8 @@ public class MaverickController {
             if (finalStatus.equals("Pass")) {
                 if (status.equals("Good")) {
                     flag = "1";
-                    
                 } else {
                     flag = "5";
-                    
                 }
             } else {
                 flag = "0";
@@ -1242,7 +1275,7 @@ public class MaverickController {
 //                        "", //user name requestor
 //                        to, //to
 //                        //                        emailTo,
-//                        "Item Registration - Failed Visual Inspection", //subject
+//                        "Maverick - Failed Visual Inspection", //subject
 //                        "<br />"
 //                        + "Please be informed that the item below failed the visual inspection."
 //                        + "<br /> "
@@ -1963,7 +1996,7 @@ public class MaverickController {
     }
 
     public void insertSPTSData(String mibItemId, String username) throws IOException, SQLException {
-
+        
         ItemDAO itemdao = new ItemDAO();
         Item item = itemdao.getHardwareDetail(mibItemId);
 
@@ -1997,7 +2030,8 @@ public class MaverickController {
         String itemTypeRead = StringEscapeUtils.escapeXml10(item.getItemType());
         String subType = StringEscapeUtils.escapeXml10(item.getSubType());
         String assemblyId = StringEscapeUtils.escapeXml10(item.getAssemblyId());
-        String remarks = StringEscapeUtils.escapeXml10(item.getRemarks());
+//        String remarks = StringEscapeUtils.escapeXml10(item.getRemarks());
+        String remarks = (item.getRemarks() == null || item.getRemarks().trim().isEmpty()) ? "Maverick" : "Maverick - " + item.getRemarks();
         String expirationDate = item.getExpirationDate();
         String downtimeValue = "";
         String downtimeUnit = "";
@@ -2064,7 +2098,7 @@ public class MaverickController {
             ItemLog log = new ItemLog();
 //            log = new ItemLog();
             log.setItemId(mibItemId);
-            log.setDetail("Successfully Added into SPTS");
+            log.setDetail("Successfully Added into SPTS - Maverick");
             log.setCreatedBy(username);
             ItemLogDAO logD = new ItemLogDAO();
             QueryResult logQ2 = logD.insertItemLog(log);
@@ -2080,7 +2114,7 @@ public class MaverickController {
 
             //create Hardware ID if item type = BIB 13.08.2026
             if ("BIB".equals(itemTypeRead)) {
-                LOGGER.info("++++++++++++createhardwareid+++++++++++++");
+                LOGGER.info("++++++++++++createhardwareid in maverick+++++++++++++");
                 ItemHardwareDAO itemHD = new ItemHardwareDAO();
                 int countHwId = itemHD.getCountHardwareId(itemId);
                 if (countHwId == 0) {

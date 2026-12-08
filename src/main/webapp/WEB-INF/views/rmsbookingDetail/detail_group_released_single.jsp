@@ -23,13 +23,10 @@
                 float:none;
                 text-align:right;
             }
-
-
             /* Main Select2 container */
             .select2-container {
                 width: 100% !important;
             }
-
             /* Multiple select border box */
             .select2-container--default .select2-selection--multiple {
                 min-height: 38px !important;
@@ -39,7 +36,6 @@
                 border: 1px solid #ced4da;
                 border-radius: 4px;
             }
-
             /* Allow selected items to wrap */
             .select2-container--default .select2-selection--multiple .select2-selection__rendered {
                 display: flex !important;
@@ -48,13 +44,11 @@
                 overflow: visible !important;
                 white-space: normal !important;
             }
-
             /* Selected tags */
             .select2-container--default .select2-selection--multiple .select2-selection__choice {
                 margin-top: 2px !important;
                 margin-bottom: 2px !important;
             }
-
             /* Search input */
             .select2-container--default .select2-search--inline .select2-search__field {
                 margin-top: 2px !important;
@@ -64,7 +58,6 @@
             div {
                 height: auto;
             }
-
             .input {
                 border: 1.5px solid #000;
                 border-radius: 0.5rem;
@@ -110,7 +103,6 @@
                 border-right: 1px solid rgba(0, 6, 28, 0.175);
                 transform: translateX(-100%);
                 transition: transform 0.2s ease-in-out;
-                ;
             }
         </style>
     </s:layout-component>
@@ -122,8 +114,8 @@
                 <nav class="navbar bg-body-tertiary">
                     <div class="container-fluid justify-content-start">
                         <!--<a href="${contextPath}/rmsbookingDetail/rmsReleased/detail/${rms.id}" class="btn btn-outline-warning me-2" role="button">-->
-                        <a href="${contextPath}/rmsbookingDetail/rmsReleasedSingle" class="btn btn-outline-warning me-2" role="button">
-                            <i class='bi bi-arrow-bar-left'></i>&nbsp;&nbsp;Back</a>
+                        <a href="${contextPath}/rmsbookingDetail/rmsReleasedSingle" class="btn btn-outline-warning me-2" role="button"><i class='bi bi-arrow-bar-left'></i>&nbsp;&nbsp;Back</a>
+                        <!--<a href="${contextPath}/rmsbookingDetail/viewmbtt/${id}" class="btn btn-outline-info me-2" role="button"><i class="bi bi-qr-code-scan"></i>&nbsp;&nbsp;Trip Ticket</a>-->
                     </div>
                 </nav>
                 <div class="col-sm-12 col-12">
