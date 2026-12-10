@@ -87,7 +87,7 @@
                                                                     <!--<a href="redo/${parameterMaster.id}"><i class="bi bi-clipboard2-pulse h3" title="Functional Test"></i></a>-->
                                                                 </c:when>
                                                                 <c:when test="${parameterMaster.flag == '0'}">
-                                                                    <a href="maverickdetails/${parameterMaster.id}/${parameterMaster.module}/${parameterMaster.id2}" title="View Maverick details">
+                                                                    <a href="maverickdetails/${parameterMaster.id}/${parameterMaster.module}/${parameterMaster.id2}" title="View Maverick Details">
                                                                     <c:choose>
                                                                         <c:when test="${fn:contains(parameterMaster.module, 'oading')}">
                                                                             <i class="bi bi-clipboard2-fill h3"></i>

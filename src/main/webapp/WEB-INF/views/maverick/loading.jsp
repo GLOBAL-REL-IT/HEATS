@@ -47,6 +47,9 @@
                                             <c:when test="${jenis eq 'FT'}">
                                                 <%@ include file="ft.jsp" %>
                                             </c:when>
+                                            <c:when test="${jenis eq 'AU'}">
+                                                <%--<%@ include file="ft.jsp" %>--%>
+                                            </c:when>
                                         </c:choose>
                                         <%@ include file="log.jsp" %>
                                     </div>

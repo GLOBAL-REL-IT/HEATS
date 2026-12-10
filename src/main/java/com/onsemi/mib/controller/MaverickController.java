@@ -145,7 +145,7 @@ public class MaverickController {
             @PathVariable String id,
             @PathVariable String id2,
             @PathVariable String module) throws SQLException, ServletException, IOException {
-
+        
         if (id == null || id2 == null || module == null) {
             return "redirect:/maintenance";
         }
@@ -245,9 +245,6 @@ public class MaverickController {
         ItemLogDAO itemlogdao = new ItemLogDAO();
         List<ItemLog> itemlog = itemlogdao.getItemLogListByItemId(id2);
         model.addAttribute("itemlog", itemlog);
-        
-        
-        
 
         return returnPage;
     }
@@ -438,7 +435,7 @@ public class MaverickController {
             @PathVariable String module,
             @PathVariable String bookid,
             @PathVariable String pkid) throws SQLException {
-
+        
         if (id == null || bookid == null || pkid == null || module == null) {
             return "redirect:/maintenance";
         }
@@ -447,7 +444,9 @@ public class MaverickController {
         if (module.equalsIgnoreCase("Before Loading")) {
 
         } else if (module.equalsIgnoreCase("Unloading")) {
-
+            
+        } else if (module.contains("Return from Production")) {
+            redirectAttrs.addFlashAttribute("success", "This record has abnormal unloading issue");
         } else {
             redirectAttrs.addFlashAttribute("error", "This record does not belong to Loading / Unloading page, please contact HEATS admin");
             return "redirect:/maverick/list";
@@ -481,7 +480,11 @@ public class MaverickController {
         model.addAttribute("psCheck", "No");
         model.addAttribute("winCheck", "No");
 
-        if (submodule.equals("Leakage Test")) {
+        if (submodule.contains("Return From Production")) {
+            jenis = "PR";
+        } else if (submodule.equals("Abnormal Unloading")) {
+            jenis = "AU";
+        } else if (submodule.equals("Leakage Test")) {
             model.addAttribute("leakCheck", "Yes");
         } else if (submodule.contains("Manual Test")) {
             model.addAttribute("manCheck", "Yes");
@@ -555,10 +558,11 @@ public class MaverickController {
         addParameterDetail(model, pDx, rmsft != null ? rmsft.getPsStatus() : "", "016", "psResultData");
         addParameterDetail(model, pDx, rmsft != null ? rmsft.getWinStatus() : "", "016", "winResultData");
         model.addAttribute("jenis", jenis);
-
+        
         // UPDATE THIS FUNCTION TO READ FROM RMS_BOOKING_LOG
         // KENA CREATE SATU FUNCTION UNTUK DAPATKAN id dari RMS_BOOKING DETAILS, BY booking_id, dapat dari GROUP_ID
         // THEN KENA CREATE SATU LAGI FUNCTION UNTUK DAPATKAN ALL LOG by booking_id
+        
         RmsBookingLogDAO logdao = new RmsBookingLogDAO();
         List<RmsBookingLog> itemlog = logdao.getRmsBookingLogByBookingId(bookid);
         model.addAttribute("itemlog", itemlog);
@@ -1237,7 +1241,7 @@ public class MaverickController {
 //
 //                //save to maverick table
 //                ItemMaverick maverick = new ItemMaverick();
-//                maverick.setMibItemId(mibItemId);
+//                maverick.setMibItemId(mibItem Id);
 //                maverick.setModule("Maverick");
 //                maverick.setSubmodule("Visual Inspection");
 //                maverick.setStatus("Failed Visual Inspection");
